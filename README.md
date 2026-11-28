@@ -23,6 +23,9 @@ To get new content written, pick a kind of post, choose **Fill with ideas for th
 - App posts state only the facts in the tool's "About the app" box.
 - Source files: `content/source/posts_*.py` (batch 1) and `content/source/batches/` (later batches; `.txt` in a compact one-line-per-slide format described in `lib.py`, `.py` for food close-ups). Run `python3 content/source/build.py --write` from the repo root. The build refuses to write if any post breaks the rules (slide count, banned or claim words, unsourced numbers, long or repeated hooks, repeated topics).
 
+## Graphics
+66 drawn graphics (foods, drinks, desserts, plates and bowls, label, barcode, phone, cart, scale, calendar, clock, sneaker, plane, gift and more), all drawn in code so they stay sharp at any size and follow the theme colors. Each slide picks its graphic from its own words (pizza gets the pizza, a walk gets the sneaker), and no graphic repeats within a post. Leave `art` out of your content to let the tool choose, or set it to any graphic name to force one.
+
 ## Videos
 Each post has **Make video**: its slides become an MP4 (WebM in browsers without MP4 recording), 2 to 3.5 seconds per slide, with a slide, fade or zoom move and one of six generated music tracks. **Make 7 videos as ZIP** records several in a row. Recording is real time, so keep the tab in front.
 

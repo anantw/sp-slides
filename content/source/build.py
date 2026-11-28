@@ -28,7 +28,7 @@ KINDS = "basics swaps myths newdx life holidays eatingout drinks sweets breakfas
 def stext(s): return " ".join(str(s.get(k, "") or "") for k in ["text", "sub", "title", "body", "label", "value", "from", "from_value", "to", "to_value", "note", "myth", "fact", "badge"]) + " " + " ".join(s.get("items", []))
 
 def clean(s):
-    s = {k: v for k, v in s.items() if v not in ("", None)}
+    s = {k: v for k, v in s.items() if v not in ("", None) and k != "art"}  # the tool picks graphics from the words
     if s["type"] == "list": s["items"] = s["items"][:5]
     return s
 
