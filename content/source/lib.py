@@ -8,6 +8,13 @@ ADA = "Source: American Diabetes Association"
 MSU = "Source: Michigan State University Extension"
 TAMU = "Source: Texas A&M AgriLife Extension"
 MICH = "Source: Michigan Medicine carb list"
+UMASS = "Source: UMass Memorial Diabetes Center"
+FDAF = "Source: FDA raw fruits nutrition poster"
+FDAV = "Source: FDA raw vegetables nutrition poster"
+UCSF = "Source: UCSF Diabetes Teaching Center"
+UNL = "Source: Nebraska Extension"
+CODES = {"US": US, "FS": FS, "MD": MD, "FDA": FDA, "CDC": CDC, "ADA": ADA, "MSU": MSU, "TAMU": TAMU, "MICH": MICH,
+         "UMASS": UMASS, "FDAF": FDAF, "FDAV": FDAV, "UCSF": UCSF, "UNL": UNL}
 
 POSTS = []
 
@@ -24,3 +31,42 @@ def A(title, body, verdict="good", product="Sample oat cereal", portion="½ cup"
 
 def post(kind, topic, kicker, slides, send, caption, tags):
     POSTS.append({"kind": kind, "topic": topic, "kicker": kicker, "slides": slides, "send": send, "caption": caption, "hashtags": ["diabetes", "type2diabetes", "prediabetes"] + tags})
+
+
+def _src(x): x = x.strip(); return CODES.get(x, x) if x else US
+
+def parse_txt(text, origin=""):
+    """Compact format. A post starts with '@ kind | topic | kicker'. Slide lines:
+    h hook | sub | art | badge      s value | label | sub | SRC | art     w from | from value | to | to value | note | SRC
+    l row | title | body            m myth | fact                          p title | body | art
+    i title | item; item; item      n statement | sub                      t try | sub
+    a title | body | good/fair | product | portion
+    Meta: > send line   c caption   # tag, tag"""
+    cur = None
+    def flush():
+        if cur: post(cur["kind"], cur["topic"], cur["kicker"], cur["slides"], cur.get("send", ""), cur.get("caption", ""), cur.get("tags", []))
+    for ln, raw in enumerate(text.splitlines(), 1):
+        line = raw.strip()
+        if not line or line.startswith("//"): continue
+        key, _, rest = line.partition(" ")
+        f = [x.strip() for x in rest.split("|")]
+        g = lambda i: f[i] if i < len(f) else ""
+        if key == "@":
+            flush(); cur = {"kind": g(0), "topic": g(1), "kicker": g(2), "slides": []}; continue
+        if cur is None: raise ValueError(f"{origin}:{ln} line before first post")
+        sl = cur["slides"]
+        if key == "h": sl.append(H(g(0), g(1), g(2), g(3)))
+        elif key == "s": sl.append(S(g(0), g(1), g(2), _src(g(3)), g(4)))
+        elif key == "w": sl.append(SW(g(0), g(1), g(2), g(3), g(4), _src(g(5))))
+        elif key == "l": sl.append(L(g(0), g(1), g(2)))
+        elif key == "m": sl.append(M(g(0), g(1)))
+        elif key == "p": sl.append(P(g(0), g(1), g(2)))
+        elif key == "i": sl.append(LI(g(0), *[x.strip() for x in g(1).split(";") if x.strip()]))
+        elif key == "n": sl.append(LN(g(0), g(1)))
+        elif key == "t": sl.append(T(g(0), g(1)))
+        elif key == "a": sl.append(A(g(0), g(1), g(2) or "good", g(3) or "Sample oat cereal", g(4) or "½ cup"))
+        elif key == ">": cur["send"] = rest.strip()
+        elif key == "c": cur["caption"] = rest.strip()
+        elif key == "#": cur["tags"] = [x.strip() for x in rest.split(",") if x.strip()]
+        else: raise ValueError(f"{origin}:{ln} unknown line type {key!r}")
+    flush()

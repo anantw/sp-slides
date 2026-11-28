@@ -4,6 +4,16 @@ import csv, json, re, sys, os, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import POSTS
 import posts_a, posts_b, posts_c, posts_d, posts_e, posts_f  # noqa: F401  (each appends to POSTS)
+import glob, importlib
+from lib import parse_txt
+HERE = os.path.dirname(os.path.abspath(__file__))
+SEGMENTS = [len(POSTS)]  # first batch (posts_a..f) keeps ids SV-0001..; each later batch file is appended in order
+for fn in sorted(glob.glob(os.path.join(HERE, "batches", "*"))):
+    if fn.endswith("__init__.py"): continue
+    if fn.endswith(".txt"): parse_txt(open(fn, encoding="utf-8").read(), os.path.basename(fn))
+    elif fn.endswith(".py"): importlib.import_module("batches." + os.path.basename(fn)[:-3])
+    else: continue
+    SEGMENTS.append(len(POSTS))
 
 BANNED = re.compile(r"\b(safe|unsafe|allowed|forbidden|cheat\w*|bad|guilt\w*|healthy|unhealthy|healthier|junk|poor|worst|avoid\w*|harmful|toxic|dangerous|approved|recommended|superfood\w*|detox\w*|miracle|guarantee\w*)\b", re.I)
 CLAIM = re.compile(r"\b(controls?|controlling|manag(e|es|ed|ing)|treats?|treating|treatment|cur(e|es|ed|ing)|prevents?|preventing|revers(e|es|ed|ing)|heals?|dose|dosing|lowers?\s+(your\s+)?(blood|glucose|a1c|sugar)|spike[- ]free|won'?t\s+spike|no\s+spikes?)\b", re.I)
@@ -19,7 +29,7 @@ def clean(s):
     if s["type"] == "list": s["items"] = s["items"][:5]
     return s
 
-problems = []; seen = {}
+problems = []; seen = {}; topics = set()
 for p in POSTS:
     p["slides"] = [clean(s) for s in p["slides"]]
     n = len(p["slides"])
@@ -40,6 +50,10 @@ for p in POSTS:
     key = re.sub(r"\W+", " ", h.lower()).strip()
     if key in seen: problems.append((p["topic"], "duplicate hook of " + seen[key]))
     seen[key] = p["topic"]
+    tk = p["topic"].lower().strip()
+    if tk in topics: problems.append((p["topic"], "duplicate topic"))
+    topics.add(tk)
+    if not p["send"] or not p["caption"] or len(p["hashtags"]) < 4: problems.append((p["topic"], "missing send, caption or tags"))
     for k in ("caption", "send"):
         m = BANNED.search(p[k]) or CLAIM.search(p[k]) or HYPE.search(p[k])
         if m or "!" in p[k] or "—" in p[k]: problems.append((p["topic"], f"{k}: {p[k]}"))
@@ -54,12 +68,15 @@ def hook_type(p):
     return "statement"
 
 # Interleave kinds so any batch of 7 or 21 has variety.
-by = collections.defaultdict(list)
-for p in POSTS: by[p["kind"]].append(p)
-order = []; queues = [by[k] for k in KINDS if by[k]]
-while any(queues):
-    for q in queues:
-        if q: order.append(q.pop(0))
+order = []; start = 0
+for end in SEGMENTS:
+    by = collections.defaultdict(list)
+    for p in POSTS[start:end]: by[p["kind"]].append(p)
+    queues = [by[k] for k in KINDS if by[k]]
+    while any(queues):
+        for q in queues:
+            if q: order.append(q.pop(0))
+    start = end
 out = []
 for i, p in enumerate(order):
     out.append({"id": f"SV-{i + 1:04d}", "kind": p["kind"], "topic": p["topic"], "kicker": p["kicker"], "hook_type": hook_type(p),
