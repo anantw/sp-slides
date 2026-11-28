@@ -112,14 +112,16 @@ details pre{white-space:pre-wrap;font-size:12.5px;line-height:1.5;margin:10px 0 
         <button id="tplCsv" type="button" class="ghost small">CSV template</button>
       </div>
       <p id="status" class="status" role="status" aria-live="polite"></p>
+      <div class="actions"><button id="libFetch" type="button" class="ghost small">Load the Sopiva post library</button><span id="libFetchNote" class="hint">2,693 ready posts, fetched from the site, so every laptop gets the same library.</span></div>
       <div id="libBox" class="lib" hidden>
         <p class="big"><span id="libCount">0</span> posts waiting in your library</p>
         <div class="row">
           <div class="field"><label for="libKind">Kind of post</label><select id="libKind"></select></div>
           <div class="field"><label for="libBatch">Posts per batch</label><select id="libBatch"><option>7</option><option selected>21</option><option>50</option></select></div>
+          <div class="field"><label for="libFrom">Start from post number</label><input id="libFrom" type="text" inputmode="numeric" placeholder="1"></div>
         </div>
         <div class="actions"><button id="libNext" type="button">Make next 21</button><button id="libShuffle" type="button" class="ghost small">Shuffle the order</button><button id="libClear" type="button" class="ghost small">Empty the library</button></div>
-        <p id="libNote" class="hint">Big files go here instead of the box. Each batch becomes slides, and posts you have made are skipped if you load the file again.</p>
+        <p id="libNote" class="hint">Each batch becomes slides in post-number order. This browser skips posts it has already made. On another laptop, type the next number under Start from post number to carry on.</p>
       </div>
       <details>
         <summary>How to write bulk content</summary>
@@ -623,7 +625,7 @@ const state = { posts: [], sel: null, photos: [], shots: [], hist: [], counter: 
 let sample = null, downloads = null, abortCtl = null, inClaude = false;
 const $ = (id) => document.getElementById(id);
 const el = (tag, props, kids) => { const n = document.createElement(tag); if (props) for (const k in props) { if (k === "class") n.className = props[k]; else if (k === "text") n.textContent = props[k]; else if (k in n) n[k] = props[k]; else n.setAttribute(k, props[k]); } (kids || []).forEach((c) => c && n.append(c)); return n; };
-const STORED = ["vidHold", "vidTrans", "vidMusic", "vidVol", "libBatch", "style", "fill", "motif", "artLevel", "format", "zipSizes", "brand", "kickerDefault", "tagline", "handle", "subtitle", "bigLine", "button", "disclaimer", "sendLine", "voice", "perTopic", "nSlides", "topics", "source", "appFacts", "content"];
+const STORED = ["libFrom", "vidHold", "vidTrans", "vidMusic", "vidVol", "libBatch", "style", "fill", "motif", "artLevel", "format", "zipSizes", "brand", "kickerDefault", "tagline", "handle", "subtitle", "bigLine", "button", "disclaimer", "sendLine", "voice", "perTopic", "nSlides", "topics", "source", "appFacts", "content"];
 let legacyPosts = false;
 function loadStore() {
   try {
@@ -1986,19 +1988,36 @@ function showLibrary() {
   sel.textContent = ""; sel.append(el("option", { value: "", text: "All kinds (" + library.length.toLocaleString("en-US") + ")" }));
   Object.keys(counts).sort((a, b) => counts[b] - counts[a]).forEach((k) => sel.append(el("option", { value: k, text: (VOICES[k] ? VOICES[k].name : k) + " (" + counts[k] + ")" })));
   sel.value = counts[cur] ? cur : ""; $("libNext").textContent = "Make next " + $("libBatch").value;
+  const lm = lastMadeNote(); $("libFetchNote").textContent = lm ? "Highest post made in this browser: SP-" + String(lm).padStart(4, "0") + "." : "Reload any time to pick up new posts added to the site.";
 }
 function intoLibrary(posts, from) {
   const fresh = posts.filter((p) => !(p.id && usedIds.has(p.id))), skipped = posts.length - fresh.length;
-  library = fresh; idb.set("library", library); showLibrary();
+  library = fresh.sort((a, b) => idNum(a) - idNum(b)); idb.set("library", library); showLibrary();
   setStatus(fresh.length.toLocaleString("en-US") + " posts from " + from + " are in your library." + (skipped ? " " + skipped + " you already made were skipped." : "") + " Choose Make next " + $("libBatch").value + " to turn the first batch into slides.");
 }
+const idNum = (p) => parseInt(String(p.id || "").replace(/\D/g, ""), 10) || 0;
+async function fetchLibrary(auto) {
+  const btn = $("libFetch"); btn.disabled = true; const label = btn.textContent; btn.textContent = "Loading…";
+  try {
+    const res = await fetch("content/sopiva-posts.json?v=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const r = parseContent(await res.text()); if (!r.posts.length) throw new Error("empty");
+    try { localStorage.setItem(STORE_KEY + "-libloaded", String(r.posts.length)); } catch (e) { /* ignore */ }
+    intoLibrary(r.posts, "the site");
+  } catch (e) { if (!auto) setStatus(location.protocol === "file:" ? "The library loads when the page runs from your website or inside Claude, not from a file on your computer. Upload content/sopiva-posts.json instead." : "The post library could not be loaded just now. Check your connection and try again.", true); }
+  finally { btn.disabled = false; btn.textContent = label; }
+}
+function lastMadeNote() { let m = 0; usedIds.forEach((x) => { m = Math.max(m, parseInt(String(x).replace(/\D/g, ""), 10) || 0); }); return m; }
 function libNext() {
-  const n = parseInt($("libBatch").value, 10) || 21, k = $("libKind").value, take = [];
-  library = library.filter((p) => { if (take.length < n && (!k || (p.kind || "other") === k)) { take.push(p); return false; } return true; });
+  const n = parseInt($("libBatch").value, 10) || 21, k = $("libKind").value, from = parseInt($("libFrom").value, 10) || 0, take = [];
+  library.sort((a, b) => idNum(a) - idNum(b));
+  library = library.filter((p) => { if (take.length < n && (!k || (p.kind || "other") === k) && idNum(p) >= from) { take.push(p); return false; } return true; });
+  if (!take.length) { setStatus(from ? "No posts left from number " + from + " for this kind. Lower the start number or pick another kind." : "No posts left for this kind.", true); return; }
   if (!take.length) return; take.forEach((p) => { if (p.id) usedIds.add(p.id); });
   idb.set("used", Array.from(usedIds).slice(-50000)); idb.set("library", library);
   addPosts(take.reverse().map((p) => JSON.parse(JSON.stringify(p)))); showLibrary();
-  setStatus(take.length + " posts made from your library. " + library.length.toLocaleString("en-US") + " still waiting.");
+  const last = Math.max.apply(null, take.map(idNum)); if (from) $("libFrom").value = String(last + 1); saveStore();
+  setStatus(take.length + " posts made from your library, up to SP-" + String(last).padStart(4, "0") + ". " + library.length.toLocaleString("en-US") + " still waiting. On another laptop, start from post number " + (last + 1) + ".");
   $("posts").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
@@ -2015,7 +2034,9 @@ function init() {
   render(); fontsReady.then(render);
   if (legacyPosts) saveStore();
   else idb.get("posts").then((sv) => { if (sv && Array.isArray(sv.posts) && sv.posts.length) { state.posts = sv.posts.filter((p) => p && Array.isArray(p.slides)); state.counter = Math.max(state.counter, sv.counter || 0); render(); } });
-  loadLibrary();
+  loadLibrary().then(() => { let done = null; try { done = localStorage.getItem(STORE_KEY + "-libloaded"); } catch (e) { /* ignore */ } if (!library.length && !done) fetchLibrary(true); });
+  $("libFetch").addEventListener("click", () => fetchLibrary(false));
+  $("libFrom").addEventListener("change", saveStore);
   $("libNext").addEventListener("click", libNext);
   $("libBatch").addEventListener("change", () => { saveStore(); showLibrary(); });
   $("libKind").addEventListener("change", showLibrary);

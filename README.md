@@ -15,7 +15,9 @@ To get new content written, pick a kind of post, choose **Fill with ideas for th
 ## Bulk content library (2,693 posts)
 - `content/sopiva-posts.json`: 2,693 ready posts across 20 kinds (holidays, eating out, drinks, sweets, myths, label basics, wild facts, this vs that, relatable moments, the app and more). Each has an id (SP-0001…), slides, caption, hashtags and a share line.
 - `content/sopiva-posts.csv`: the same posts, one row per slide, for Google Sheets.
-- Upload either file in the tool: it goes into the library. Pick a kind and choose **Make next 21**. Posts you have made are skipped if you load the file again.
+- The tool loads `content/sopiva-posts.json` from the site by itself on first visit (or choose **Load the Sopiva post library**), so every laptop gets the same library. Pick a kind and choose **Make next 21**.
+- Each browser remembers which posts it made. On another laptop, type the next post number under **Start from post number** to carry on where you stopped.
+- To add or change posts, update `content/sopiva-posts.json` here; choose **Load the Sopiva post library** again to pick it up.
 - Numbers come from USDA FoodData Central (via USDA-based listings, checked 28 Nov 2026), Texas A&M AgriLife Extension (corn tortilla) and Michigan Medicine (milk). Spot-check before posting.
 - To rebuild or extend: edit `content/generator/*.py`, then run `python3 content/generator/gen.py --write` from the repo root.
 
