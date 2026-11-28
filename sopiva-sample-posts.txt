@@ -1,0 +1,89 @@
+# Juice or the whole fruit
+kicker: Carb basics
+badge: Save this
+hook: Your morning juice has *more carbs* than the fruit.
+sub: Same orange. Very different glass.
+stat: 26 g | carbs in 1 cup of orange juice | Most of it is sugar, with under 1 g of fiber. | Source: USDA FoodData Central
+stat: 15 g | carbs in 1 medium orange | Plus about 3 g of fiber in every one. | Source: USDA FoodData Central [orange]
+swap: Orange juice, 1 cup | 26 g carbs | 1 medium orange | 15 g carbs | Both can fit. The portion is what changes. | Source: USDA FoodData Central
+point: Fiber changes the picture | Whole fruit keeps its fiber. Juice leaves most of it behind.
+try: Next breakfast, eat the orange and drink *water* with it. | Notice how long it keeps you full.
+send: Send this to someone who starts the day with juice.
+caption: Juice and whole fruit can both fit, but they are not the same carbs. Which one is in your fridge right now?
+hashtags: diabetes, type2diabetes, prediabetes, carbcounting, diabetesawareness
+
+# Rice, measured
+kicker: Portions
+hook: You don't have to *give up rice*.
+sub: You might just be eating two servings.
+stat: 45 g | carbs in 1 cup of cooked white rice | Measure it once at home and see what a cup looks like. | Source: USDA FoodData Central
+point: Measure it once | Scoop your usual amount, then pour it into a measuring cup. That is your real portion. [cup]
+swap: White rice, 1 cup | 45 g carbs | ½ cup rice plus vegetables | 22 g from the rice | Same plate, smaller scoop. | Source: USDA FoodData Central
+point: Fill the space, not the plate | Add vegetables or protein next to a smaller scoop. [plate]
+try: Tonight, serve rice with a *measuring cup*, not a spoon. | Do it for a week and see what you notice.
+send: Send this to someone who loves rice.
+caption: Rice can fit. The portion is what changes. Have you ever measured your usual scoop?
+hashtags: diabetes, type2diabetes, prediabetes, carbcounting, portioncontrol
+
+# Read the label in order
+kicker: Label basics
+badge: Label 101
+hook: 4 lines to read on a label, *in this order*.
+sub: Skip the front of the box. Start here.
+label: serving | 1. Serving size | Every number below is for this amount. Two servings means double.
+label: carbs | 2. Total Carbohydrate | The number to compare with your carb target.
+label: fiber | 3. Dietary Fiber | Fiber is part of the total. Some people subtract it to get net carbs.
+label: added | 4. Added sugars | Sugar added while the food was made, counted inside Total Sugars.
+try: Pick one snack in your pantry and read it *in this order*. | Then compare it with one other snack.
+send: Send this to someone who just got diagnosed.
+caption: The front of the box is the pitch. The back is the facts. Save this for your next grocery run.
+hashtags: diabetes, type2diabetes, prediabetes, nutritionlabel, carbcounting
+
+# Three food myths
+kicker: Myth vs fact
+hook: 3 food myths people with type 2 *still hear*.
+sub: Number 2 is the sneaky one.
+myth: You can never eat fruit again. | Whole fruit can fit. Portion size and what you pair it with matter.
+myth: Sugar-free means carb-free. | Sugar-free foods can still have carbs from starch or sugar alcohols. Check Total Carbohydrate.
+myth: Wheat bread always has fewer carbs than white. | Many wheat breads are close to white bread. Compare the labels slice for slice.
+line: Labels beat rules of thumb. | Every product is different.
+try: Flip over one sugar-free food you own and find its *Total Carbohydrate*. | Was it what you expected?
+send: Send this to someone who still believes number 2.
+caption: Food rules get passed around a lot. The label settles most of them. Which myth did you grow up with?
+hashtags: diabetes, type2diabetes, prediabetes, diabetesmyths, carbcounting
+
+# The cereal aisle
+kicker: Grocery run
+hook: You've been in the *cereal aisle* for 10 minutes.
+sub: Here is a faster way to decide.
+point: Turn the box around | The front makes promises. The label on the back has the numbers. [box]
+point: Check the serving first | Some boxes list ¾ cup. Your bowl may hold twice that.
+point: Compare like with like | Two boxes with the same serving size are easy to compare side by side.
+app: Or scan it | Sopiva shows the portion that fits your own carb target. | good | Sample oat cereal | ½ cup
+try: Next shop, compare *two boxes* by Total Carbohydrate per serving. | Pick the one that fits your target.
+send: Send this to the person who does your grocery runs.
+caption: The cereal aisle is a lot. A label and a target make it simpler. What is your go-to breakfast?
+hashtags: diabetes, type2diabetes, prediabetes, grocerytips, carbcounting
+
+# Build the plate first
+kicker: Meal basics
+hook: Build your plate *before* you count a single carb.
+sub: The plate method many diabetes educators teach.
+point: Half: vegetables | Salad, green beans, broccoli, peppers. Fill this half first. [plate]
+point: A quarter: protein | Chicken, fish, eggs, tofu or beans.
+point: A quarter: carb foods | Rice, potatoes, bread, pasta or fruit. This is the part to measure.
+try: At dinner tonight, fill the *vegetable half* first. | Then see how much room is left.
+send: Send this to someone who finds carb counting overwhelming.
+caption: Counting can come later. A plate split in quarters is a simple place to start. What does your usual dinner plate look like?
+hashtags: diabetes, type2diabetes, prediabetes, diabetesplate, mealprep
+
+# Eating out
+kicker: Eating out
+hook: The menu doesn't list carbs. *Now what?*
+sub: Four moves for almost any restaurant.
+list: At the table | Ask for sauce on the side | Swap fries for salad or vegetables | Box half before you start | Take one piece from the bread basket
+line: You don't need perfect. You need *a plan*.
+try: Before your next meal out, look at the menu online and *pick in advance*. | Deciding early is easier than deciding hungry.
+send: Send this to your usual dinner buddy.
+caption: Eating out can still fit. A plan made before you sit down makes it easier. What is your go-to order?
+hashtags: diabetes, type2diabetes, prediabetes, eatingout, carbcounting
