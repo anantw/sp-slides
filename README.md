@@ -12,6 +12,16 @@ One self-contained page: open `index.html`, or turn on GitHub Pages for this rep
 To get new content written, pick a kind of post, choose **Fill with ideas for this kind**, then
 **Copy prompt for any AI chat** and paste the answer back into the content box.
 
+## Bulk content library (2,693 posts)
+- `content/sopiva-posts.json`: 2,693 ready posts across 20 kinds (holidays, eating out, drinks, sweets, myths, label basics, wild facts, this vs that, relatable moments, the app and more). Each has an id (SP-0001…), slides, caption, hashtags and a share line.
+- `content/sopiva-posts.csv`: the same posts, one row per slide, for Google Sheets.
+- Upload either file in the tool: it goes into the library. Pick a kind and choose **Make next 21**. Posts you have made are skipped if you load the file again.
+- Numbers come from USDA FoodData Central (via USDA-based listings, checked 28 Nov 2026), Texas A&M AgriLife Extension (corn tortilla) and Michigan Medicine (milk). Spot-check before posting.
+- To rebuild or extend: edit `content/generator/*.py`, then run `python3 content/generator/gen.py --write` from the repo root.
+
+## Videos
+Each post has **Make video**: its slides become an MP4 (WebM in browsers without MP4 recording), 2 to 3.5 seconds per slide, with a slide, fade or zoom move and one of six generated music tracks. **Make 7 videos as ZIP** records several in a row. Recording is real time, so keep the tab in front.
+
 ## Content format
 ```
 # Juice or the whole fruit

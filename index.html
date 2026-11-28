@@ -78,6 +78,11 @@ details pre{white-space:pre-wrap;font-size:12.5px;line-height:1.5;margin:10px 0 
 .cap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;border-top:1px solid var(--line);padding-top:14px}
 .cap textarea{min-height:80px}
 .empty{color:var(--ink3);margin:0}
+.lib{border:1px solid #CFE1D4;border-radius:14px;padding:14px 16px;background:var(--forest-tint);display:flex;flex-direction:column;gap:10px}
+.lib .big{font-family:var(--head);font-weight:600;font-size:20px;color:var(--forest);margin:0}
+.vid{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;border-top:1px solid var(--line);padding-top:14px}
+.vid video{width:180px;border-radius:12px;background:#000;display:block}
+.vid .meta{display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--ink2)}
 @media (max-width:820px){.panel{grid-template-columns:minmax(0,1fr)} h1{font-size:32px} .slide{width:140px} .cap{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:no-preference){button{transition:background .15s,border-color .15s}}
 </style>
@@ -107,6 +112,15 @@ details pre{white-space:pre-wrap;font-size:12.5px;line-height:1.5;margin:10px 0 
         <button id="tplCsv" type="button" class="ghost small">CSV template</button>
       </div>
       <p id="status" class="status" role="status" aria-live="polite"></p>
+      <div id="libBox" class="lib" hidden>
+        <p class="big"><span id="libCount">0</span> posts waiting in your library</p>
+        <div class="row">
+          <div class="field"><label for="libKind">Kind of post</label><select id="libKind"></select></div>
+          <div class="field"><label for="libBatch">Posts per batch</label><select id="libBatch"><option>7</option><option selected>21</option><option>50</option></select></div>
+        </div>
+        <div class="actions"><button id="libNext" type="button">Make next 21</button><button id="libShuffle" type="button" class="ghost small">Shuffle the order</button><button id="libClear" type="button" class="ghost small">Empty the library</button></div>
+        <p id="libNote" class="hint">Big files go here instead of the box. Each batch becomes slides, and posts you have made are skipped if you load the file again.</p>
+      </div>
       <details>
         <summary>How to write bulk content</summary>
         <pre id="formatHelp"></pre>
@@ -277,6 +291,16 @@ Your personal data stays on your phone.</textarea>
         <div class="actions"><input id="shots" type="file" accept="image/*" multiple><button id="clearShots" type="button" class="ghost small" hidden>Remove screenshots</button></div>
         <p id="shotsNote" class="hint">Without screenshots, app slides draw a Sopiva result screen. To use a screenshot, put its file name or number in the slide's screenshot field.</p>
       </div>
+      <h2 class="sect"><span class="n">4</span>Video</h2>
+      <div class="row">
+        <div class="field"><label for="vidHold">Seconds per slide</label><select id="vidHold"><option value="2">2</option><option value="2.5" selected>2.5</option><option value="3">3</option><option value="3.5">3.5</option></select></div>
+        <div class="field"><label for="vidTrans">Move between slides</label><select id="vidTrans"><option value="slide" selected>Slide across</option><option value="fade">Fade</option><option value="zoom">Zoom through</option><option value="cut">Straight cut</option></select></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="vidMusic">Music</label><select id="vidMusic"><option value="random" selected>A different track each video</option></select></div>
+        <div class="field"><label for="vidVol">Music volume</label><select id="vidVol"><option value="0.35">Low</option><option value="0.5" selected>Medium</option><option value="0.7">High</option></select></div>
+      </div>
+      <p id="vidNote" class="hint">Each post becomes a video of its slides at the size chosen above, with the closing slide held a little longer. Videos record in real time (about 20 seconds each), so keep this tab in front while they record.</p>
     </div>
   </section>
 
@@ -285,6 +309,7 @@ Your personal data stays on your phone.</textarea>
       <h2 id="postsTitle">Posts</h2>
       <div class="actions">
         <button id="zipAll" type="button" class="ghost small" hidden>Download new posts as ZIP</button>
+        <button id="vidAll" type="button" class="ghost small" hidden>Make videos</button>
         <button id="capCsv" type="button" class="ghost small" hidden>Download captions</button>
         <button id="clearSaved" type="button" class="ghost small" hidden>Clear downloaded</button>
         <button id="clearAll" type="button" class="ghost small" hidden>Clear all posts</button>
@@ -447,6 +472,108 @@ label-1,hashtags,"diabetes, type2diabetes, nutritionlabel",,,,,
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
+/* Sopiva background music: original loops made in code (no licence needed), in C major to match the result chimes.
+   scheduleMusic(actx, dest, style, base, from, dur, vol) plays the track from second `from`, starting at audio time `base`. */
+const SopivaMusic = (() => {
+  const STYLES = [["none", "No music"], ["lofi", "Lo-fi kitchen"], ["pop", "Bright pop"], ["marimba", "Sunny marimba"], ["funk", "Funky groove"], ["ambient", "Calm ambient"], ["piano", "Soft piano"]];
+  const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
+  // C - Am - F - G
+  const PROG = [{ b: 36, c: [60, 64, 67, 71] }, { b: 45, c: [57, 60, 64, 67] }, { b: 41, c: [57, 60, 65, 69] }, { b: 43, c: [55, 59, 62, 67] }];
+  let noise = null;
+  function noiseBuf(a) { if (noise && noise.sampleRate === a.sampleRate) return noise; const n = a.sampleRate * 2; noise = a.createBuffer(1, n, a.sampleRate);
+    const d = noise.getChannelData(0); let s = 7; for (let i = 0; i < n; i++) { s = (s * 16807) % 2147483647; d[i] = (s / 2147483647) * 2 - 1; } return noise; }
+
+  function voices(a, out, nodes) {
+    const env = (g, t, peak, att, dec, floor = 0.0001) => { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + att); g.gain.exponentialRampToValueAtTime(floor, t + att + dec); };
+    const osc = (type, f, t, stop) => { const o = a.createOscillator(); o.type = type; o.frequency.setValueAtTime(f, t); o.start(t); o.stop(stop); nodes.push(o); return o; };
+    const nz = (t, stop) => { const s = a.createBufferSource(); s.buffer = noiseBuf(a); s.loop = true; s.start(t, (t * 0.37) % 1.5); s.stop(stop); nodes.push(s); return s; };
+    const filt = (type, f, q = 0.7) => { const b = a.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; return b; };
+    return {
+      kick(t, v = 0.8) { const o = osc("sine", 150, t, t + 0.35); o.frequency.exponentialRampToValueAtTime(42, t + 0.13); const g = a.createGain(); env(g, t, v, 0.003, 0.3); o.connect(g).connect(out); },
+      clap(t, v = 0.35) { const s = nz(t, t + 0.25), f = filt("bandpass", 1600, 0.9), g = a.createGain(); env(g, t, v, 0.002, 0.17); s.connect(f).connect(g).connect(out); },
+      hat(t, v = 0.12) { const s = nz(t, t + 0.08), f = filt("highpass", 7500), g = a.createGain(); env(g, t, v, 0.001, 0.045); s.connect(f).connect(g).connect(out); },
+      shaker(t, v = 0.08) { const s = nz(t, t + 0.1), f = filt("bandpass", 6500, 1.2), g = a.createGain(); env(g, t, v, 0.012, 0.06); s.connect(f).connect(g).connect(out); },
+      ep(t, ms, dur, v = 0.07) { for (const m of ms) { const g = a.createGain(), lp = filt("lowpass", 2200); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.012);
+          g.gain.exponentialRampToValueAtTime(v * 0.35, t + 0.5); g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.6);
+          osc("sine", hz(m), t, t + dur + 0.7).connect(lp); osc("triangle", hz(m) * 1.003, t, t + dur + 0.7).connect(lp); lp.connect(g).connect(out); } },
+      pad(t, ms, dur, v = 0.035) { for (const m of ms) { const g = a.createGain(), lp = filt("lowpass", 900); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + 0.9);
+          g.gain.setValueAtTime(v, t + dur); g.gain.linearRampToValueAtTime(0.0001, t + dur + 1.2);
+          [-7, 7].forEach((c) => { const o = osc("sawtooth", hz(m), t, t + dur + 1.3); o.detune.value = c; o.connect(lp); }); lp.connect(g).connect(out); } },
+      pluck(t, m, v = 0.06) { const g = a.createGain(), lp = filt("lowpass", 3200, 2); lp.frequency.setValueAtTime(3200, t); lp.frequency.exponentialRampToValueAtTime(500, t + 0.2);
+        env(g, t, v, 0.004, 0.26); osc("square", hz(m), t, t + 0.32).connect(lp); lp.connect(g).connect(out); },
+      bell(t, m, v = 0.05) { const g = a.createGain(), g2 = a.createGain(); env(g, t, v, 0.005, 1.1); env(g2, t, v * 0.3, 0.003, 0.35);
+        osc("sine", hz(m), t, t + 1.2).connect(g).connect(out); osc("sine", hz(m) * 2.76, t, t + 0.4).connect(g2).connect(out); },
+      marimba(t, m, v = 0.11) { const g = a.createGain(), g2 = a.createGain(); env(g, t, v, 0.003, 0.42); env(g2, t, v * 0.35, 0.002, 0.07);
+        osc("sine", hz(m), t, t + 0.5).connect(g).connect(out); osc("sine", hz(m) * 4, t, t + 0.1).connect(g2).connect(out); },
+      piano(t, m, v = 0.07, dur = 1.4) { const g = a.createGain(), lp = filt("lowpass", 2600); env(g, t, v, 0.006, dur);
+        osc("triangle", hz(m), t, t + dur + 0.1).connect(lp); osc("sine", hz(m) * 2, t, t + dur * 0.5).connect(lp); lp.connect(g).connect(out); },
+      bass(t, m, dur, v = 0.16) { const g = a.createGain(), lp = filt("lowpass", 420); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.01);
+        g.gain.setValueAtTime(v, t + Math.max(0.02, dur - 0.06)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.05);
+        osc("triangle", hz(m), t, t + dur + 0.1).connect(lp); osc("sine", hz(m - 12), t, t + dur + 0.1).connect(lp); lp.connect(g).connect(out); },
+      stab(t, ms, v = 0.03) { for (const m of ms) { const g = a.createGain(), lp = filt("lowpass", 1800); env(g, t, v, 0.004, 0.13); osc("sawtooth", hz(m), t, t + 0.2).connect(lp); lp.connect(g).connect(out); } },
+      hiss(t, stop, v = 0.012) { const s = nz(t, stop), hp = filt("highpass", 900), lp = filt("lowpass", 4000), g = a.createGain(); g.gain.value = v; s.connect(hp).connect(lp).connect(g).connect(out); },
+    };
+  }
+
+  // each pattern yields [seconds, fn(voices, when)] events for the whole clip
+  function events(style, dur) {
+    const E = [], add = (t, f) => { if (t < dur) E.push([t, f]); };
+    const grid = (bpm, fn) => { const beat = 60 / bpm, bar = beat * 4; for (let b = 0; b * bar < dur; b++) { const ch = PROG[b % 4]; fn(b * bar, beat, ch, b); } };
+    if (style === "lofi") grid(82, (s, q, ch) => { const sw = q * 0.56;
+      add(s, (V, w) => V.ep(w, ch.c, q * 3.6)); [0, 2].forEach((i) => add(s + i * q, (V, w) => V.bass(w, ch.b, q * 1.6)));
+      [0, 2.5].forEach((i) => add(s + i * q, (V, w) => V.kick(w, 0.55))); [1, 3].forEach((i) => add(s + i * q, (V, w) => V.clap(w, 0.22)));
+      for (let i = 0; i < 4; i++) { add(s + i * q, (V, w) => V.hat(w, 0.07)); add(s + i * q + sw, (V, w) => V.hat(w, 0.045)); } });
+    if (style === "pop") grid(112, (s, q, ch) => { const sx = q / 4;
+      for (let i = 0; i < 4; i++) { add(s + i * q, (V, w) => V.kick(w, 0.6)); add(s + i * q + q / 2, (V, w) => V.hat(w, 0.09)); }
+      [1, 3].forEach((i) => add(s + i * q, (V, w) => V.clap(w, 0.3)));
+      const arp = [ch.c[0] + 12, ch.c[1] + 12, ch.c[2] + 12, ch.c[1] + 12]; for (let i = 0; i < 16; i++) add(s + i * sx, (V, w) => V.pluck(w, arp[i % 4], 0.045));
+      for (let i = 0; i < 8; i++) add(s + i * q / 2, (V, w) => V.bass(w, ch.b + 12, q * 0.4, 0.12)); });
+    if (style === "marimba") grid(100, (s, q, ch) => { const sx = q / 4; const notes = [ch.c[0] + 12, ch.c[2] + 12, ch.c[1] + 12, ch.c[3] + 12];
+      [0, 3, 6, 8, 11, 14].forEach((k, i) => add(s + k * sx, (V, w) => V.marimba(w, notes[i % 4], 0.1)));
+      for (let i = 0; i < 16; i++) add(s + i * sx, (V, w) => V.shaker(w, i % 2 ? 0.04 : 0.065));
+      [0, 2].forEach((i) => { add(s + i * q, (V, w) => V.kick(w, 0.45)); add(s + i * q, (V, w) => V.bass(w, ch.b + 12, q * 1.2, 0.11)); }); });
+    if (style === "funk") grid(104, (s, q, ch) => { const sx = q / 4;
+      [0, 3, 6, 7, 10, 12, 14].forEach((k) => add(s + k * sx, (V, w) => V.bass(w, ch.b + (k === 7 || k === 14 ? 12 : 0) + 12, sx * 0.8, 0.15)));
+      for (let i = 0; i < 16; i++) add(s + i * sx, (V, w) => V.hat(w, i % 4 === 2 ? 0.1 : 0.05));
+      [0, 2.5].forEach((i) => add(s + i * q, (V, w) => V.kick(w, 0.6))); [1, 3].forEach((i) => add(s + i * q, (V, w) => V.clap(w, 0.3)));
+      [1.5, 3.5].forEach((i) => add(s + i * q, (V, w) => V.stab(w, ch.c.slice(0, 3), 0.028))); });
+    if (style === "ambient") grid(70, (s, q, ch, b) => { add(s, (V, w) => V.pad(w, ch.c.slice(0, 3), q * 3.7));
+      [0, 1, 2, 3].forEach((i) => add(s + i * q + (i % 2) * q * 0.25, (V, w) => V.bell(w, ch.c[(i + b) % 4] + 12, 0.035)));
+      add(s, (V, w) => V.bass(w, ch.b + 12, q * 3.5, 0.08)); });
+    if (style === "piano") grid(76, (s, q, ch, b) => { add(s, (V, w) => V.piano(w, ch.b + 12, 0.07, 2.4));
+      [0, 1, 2, 3, 2, 1, 2, 3].forEach((k, i) => add(s + i * q / 2, (V, w) => V.piano(w, ch.c[k], i === 0 ? 0.06 : 0.04, 0.9)));
+      if (b % 2 === 1) add(s + q * 3, (V, w) => V.piano(w, ch.c[3] + 12, 0.035, 1.2)); });
+    if (style === "lofi" || style === "ambient") E.push([0, (V, w, stop) => V.hiss(w, stop, style === "lofi" ? 0.012 : 0.006)]);
+    return E;
+  }
+
+  // ducking under the verdict chime and fades at both ends
+  function level(t, dur, cues) {
+    let g = Math.min(1, t / 0.6) * Math.min(1, Math.max(0, (dur - t) / 0.9));
+    for (const c of cues) { const d = t - c; if (d > -0.08 && d < 0.9) g *= d < 0 ? 1 - 0.55 * (d + 0.08) / 0.08 : 0.45 + 0.55 * Math.min(1, d / 0.9); }
+    return g;
+  }
+
+  function scheduleMusic(a, dest, style, base, from = 0, dur = 14, vol = 0.5, duckAt = []) {
+    const nodes = []; if (!style || style === "none") return nodes;
+    const out = a.createGain(); out.connect(dest);
+    const n = Math.max(2, Math.ceil((dur - from) * 50)), curve = new Float32Array(n);
+    for (let i = 0; i < n; i++) curve[i] = Math.max(0.0001, vol * level(from + (i / (n - 1)) * (dur - from), dur, duckAt));
+    out.gain.setValueAtTime(curve[0], base); out.gain.setValueCurveAtTime(curve, base + 0.001, Math.max(0.01, dur - from));
+    const V = voices(a, out, nodes), stop = base + (dur - from) + 0.2;
+    for (const [t, fn] of events(style, dur)) {
+      if (t === 0 && fn.length === 3) { fn(V, base, stop); continue; }
+      if (t < from - 0.01) continue; fn(V, base + (t - from));
+    }
+    nodes.push({ stop: () => { try { out.disconnect(); } catch (e) {} } });
+    return nodes;
+  }
+  return { STYLES, scheduleMusic };
+})();
+if (typeof module !== "undefined") module.exports = SopivaMusic;
+
+</script>
+<script>
 "use strict";
 /* ============ constants ============ */
 const W = 1080, M = 108;
@@ -496,17 +623,21 @@ const state = { posts: [], sel: null, photos: [], shots: [], hist: [], counter: 
 let sample = null, downloads = null, abortCtl = null, inClaude = false;
 const $ = (id) => document.getElementById(id);
 const el = (tag, props, kids) => { const n = document.createElement(tag); if (props) for (const k in props) { if (k === "class") n.className = props[k]; else if (k === "text") n.textContent = props[k]; else if (k in n) n[k] = props[k]; else n.setAttribute(k, props[k]); } (kids || []).forEach((c) => c && n.append(c)); return n; };
-const STORED = ["style", "fill", "motif", "artLevel", "format", "zipSizes", "brand", "kickerDefault", "tagline", "handle", "subtitle", "bigLine", "button", "disclaimer", "sendLine", "voice", "perTopic", "nSlides", "topics", "source", "appFacts", "content"];
+const STORED = ["vidHold", "vidTrans", "vidMusic", "vidVol", "libBatch", "style", "fill", "motif", "artLevel", "format", "zipSizes", "brand", "kickerDefault", "tagline", "handle", "subtitle", "bigLine", "button", "disclaimer", "sendLine", "voice", "perTopic", "nSlides", "topics", "source", "appFacts", "content"];
+let legacyPosts = false;
 function loadStore() {
   try {
     const s = JSON.parse(localStorage.getItem(STORE_KEY) || "null"); if (!s) return;
-    if (Array.isArray(s.posts)) state.posts = s.posts.filter((p) => p && Array.isArray(p.slides));
+    if (Array.isArray(s.posts) && s.posts.length) { state.posts = s.posts.filter((p) => p && Array.isArray(p.slides)); legacyPosts = true; }
     state.counter = Math.max(0, parseInt(s.counter, 10) || 0);
     for (const id of STORED) if (s[id] != null && $(id)) { const n = $(id), was = n.value; n.value = s[id]; if (n.tagName === "SELECT" && n.value !== String(s[id])) n.value = was; }
   } catch (e) { /* storage unavailable */ }
 }
+let postsTimer = null;
+const postsForSave = () => state.posts.filter((p) => !p.example).map((p) => { const c = Object.assign({}, p); delete c.video; delete c.recording; return c; });
 function saveStore() {
-  try { const o = { posts: state.posts.filter((p) => !p.example), counter: state.counter }; for (const id of STORED) o[id] = $(id).value; localStorage.setItem(STORE_KEY, JSON.stringify(o)); } catch (e) { /* ignore */ }
+  try { const o = { counter: state.counter }; for (const id of STORED) { const v = $(id).value; if (!(id === "content" && v.length > 100000)) o[id] = v; } localStorage.setItem(STORE_KEY, JSON.stringify(o)); } catch (e) { /* ignore */ }
+  clearTimeout(postsTimer); postsTimer = setTimeout(() => idb.set("posts", { posts: postsForSave(), counter: state.counter }), 300);
 }
 function loadHist() { try { const h = JSON.parse(localStorage.getItem(HIST_KEY) || "[]"); if (Array.isArray(h)) state.hist = h.filter((x) => x && x.h); } catch (e) { /* ignore */ } }
 function saveHist() { state.hist = state.hist.slice(-400); try { localStorage.setItem(HIST_KEY, JSON.stringify(state.hist)); } catch (e) { /* ignore */ } }
@@ -1050,7 +1181,7 @@ const CAUTION = /\b(blood sugar|glucose|insulin|a1c|spikes?|dietitian|doctor|cli
 const HYPE = /\b(unlock\w*|journey|game[- ]?changer|hack\w*|level up|mindset|let that sink in|read that again|here'?s the thing)\b/i;
 function slideText(s) { return [s.text, s.sub, s.title, s.body, s.label, s.value, s.from, s.fromVal, s.to, s.toVal, s.note, s.myth, s.fact, s.badge].concat(s.items || []).filter(Boolean).join(" "); }
 function lint(post) {
-  const out = [];
+  const out = [], sourced = post.slides.some((x) => x.source);
   post.slides.forEach((s, i) => {
     if (s.type === "cta") return;
     const t = slideText(s), hits = [];
@@ -1063,7 +1194,7 @@ function lint(post) {
     if (/\p{Extended_Pictographic}/u.test(t)) hits.push("emoji");
     if (/\b[A-Z]{5,}\b/.test(t.replace(/\*/g, ""))) hits.push("word in capitals");
     if ((s.type === "stat" || s.type === "swap") && !s.source) hits.push("numbers need a source line");
-    else if (!s.source && s.type !== "label" && s.type !== "app" && /\d+(\.\d+)?\s?(g|grams|mg|calories|kcal|%)\b/i.test(t)) hits.push("a number with no source");
+    else if (!sourced && s.type !== "label" && s.type !== "app" && /\d+(\.\d+)?\s?(g|grams|mg|calories|kcal|%)\b/i.test(t)) hits.push("a number with no source");
     if (s.type === "hook" && String(s.text || "").split(/\s+/).length > 12) hits.push("hook over 12 words");
     if (hits.length) out.push("Slide " + (i + 1) + ": " + hits.join(", "));
   });
@@ -1081,7 +1212,8 @@ function updateBar() {
   const real = state.posts.filter((p) => !p.example), fresh = real.filter((p) => !p.saved).length, saved = real.length - fresh, n = Math.min(fresh, ZIP_CHUNK);
   $("postsTitle").textContent = real.length ? "Posts (" + real.length + ")" : "Posts";
   $("zipAll").hidden = !n; $("zipAll").textContent = "Download " + n + " new post" + (n === 1 ? "" : "s") + " as ZIP";
-  $("capCsv").hidden = !real.length; $("clearSaved").hidden = !saved; $("clearSaved").textContent = "Clear " + saved + " downloaded"; $("clearAll").hidden = !real.length;
+  $("capCsv").hidden = !real.length;
+  const nv = Math.min(VIDEO_CHUNK, real.filter((p) => !p.videoSaved).length); $("vidAll").hidden = !nv || state.busy; $("vidAll").textContent = "Make " + nv + " video" + (nv === 1 ? "" : "s") + " as ZIP"; $("clearSaved").hidden = !saved; $("clearSaved").textContent = "Clear " + saved + " downloaded"; $("clearAll").hidden = !real.length;
   $("histLine").hidden = !state.hist.length || !sample; $("histNote").textContent = "Claude avoids the " + state.hist.length + " hook" + (state.hist.length === 1 ? "" : "s") + " already written in this browser.";
 }
 function render() {
@@ -1094,11 +1226,12 @@ function render() {
 }
 function renderPost(post, pi) {
   const sec = el("section", { class: "post" });
-  const title = el("div", { class: "ptitle" }, [el("strong", { text: post.topic || "Untitled" }), post.example ? el("span", { class: "pill ex", text: "Example" }) : null, post.saved ? el("span", { class: "pill", text: "Downloaded" }) : null, el("span", { class: "pill", text: post.slides.length + " slides" })]);
+  const title = el("div", { class: "ptitle" }, [el("strong", { text: post.topic || "Untitled" }), post.example ? el("span", { class: "pill ex", text: "Example" }) : null, post.saved ? el("span", { class: "pill", text: "Downloaded" }) : null, post.id ? el("span", { class: "pill", text: post.id }) : null, el("span", { class: "pill", text: post.slides.length + " slides" })]);
   const zipBtn = el("button", { type: "button", class: "ghost small", text: "Download ZIP" });
   zipBtn.addEventListener("click", async () => { if (await zipPosts([pi], zipBtn) && !post.example) { post.saved = true; saveStore(); render(); } });
-  const rm = el("button", { type: "button", class: "ghost small", text: "Remove post" }); rm.addEventListener("click", () => { state.posts.splice(pi, 1); state.sel = null; saveStore(); render(); });
-  sec.append(el("div", { class: "phead" }, [title, el("div", { class: "actions" }, [zipBtn, rm])]));
+  const vb = el("button", { type: "button", class: "ghost small", text: post.video ? "Make the video again" : "Make video" }); vb.addEventListener("click", () => videoForPost(pi, vb));
+  const rm = el("button", { type: "button", class: "ghost small", text: "Remove post" }); rm.addEventListener("click", () => { if (post.video) URL.revokeObjectURL(post.video.url); state.posts.splice(pi, 1); state.sel = null; saveStore(); render(); });
+  sec.append(el("div", { class: "phead" }, [title, el("div", { class: "actions" }, [zipBtn, vb, rm])]));
   const strip = el("div", { class: "strip" });
   post.slides.forEach((s, si) => {
     const c = document.createElement("canvas"); c.width = 0; c.height = 0; c.style.aspectRatio = W + " / " + (FORMATS[$("format").value] || FORMATS.tiktok).h;
@@ -1109,6 +1242,12 @@ function renderPost(post, pi) {
   sec.append(strip);
   const warnings = lint(post); if (warnings.length) sec.append(el("p", { class: "lint", text: "Check before posting. " + warnings.join("; ") + "." }));
   if (state.sel && state.sel.pi === pi && post.slides[state.sel.si]) sec.append(renderEditor(post, pi, state.sel.si, strip));
+  if (post.video) {
+    const v = el("video", { src: post.video.url, controls: true, playsInline: true, preload: "metadata" });
+    const dl = el("button", { type: "button", text: "Download video" }); dl.addEventListener("click", () => offer(postFolder(post, pi) + "." + post.video.ext, post.video.blob, dl));
+    sec.append(el("div", { class: "vid" }, [v, el("div", { class: "meta" }, [el("span", { text: post.video.secs.toFixed(1) + " seconds · " + (TRACK_NAME[post.video.track] || "No music") + " · " + (post.video.blob.size / 1e6).toFixed(1) + " MB · " + post.video.ext.toUpperCase() }),
+      post.video.ext === "webm" ? el("span", { text: "This browser records WebM. Instagram needs MP4: use Chrome 126 or later, or Safari." }) : null, dl])]));
+  }
   const capArea = el("textarea", { id: "cap-" + pi, value: post.caption || "", spellcheck: true }); capArea.addEventListener("input", () => { post.caption = capArea.value; saveStore(); });
   const copy = el("button", { type: "button", class: "ghost small", text: "Copy caption" });
   copy.addEventListener("click", async () => { try { await navigator.clipboard.writeText(capArea.value); copy.textContent = "Copied"; } catch (e) { capArea.focus(); capArea.select(); copy.textContent = "Selected, press copy"; } setTimeout(() => { copy.textContent = "Copy caption"; }, 1800); });
@@ -1167,7 +1306,7 @@ function renderEditor(post, pi, si, strip) {
 
 /* ============ export ============ */
 const slug = (t) => String(t || "post").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "post";
-const postFolder = (post, pi) => slug(brandName()) + "_" + String(post.n || pi + 1).padStart(3, "0") + "_" + slug(post.topic);
+const postFolder = (post, pi) => slug(brandName()) + "_" + (post.id ? slug(post.id) : String(post.n || pi + 1).padStart(3, "0")) + "_" + slug(post.topic);
 const fileName = (post, pi, si) => postFolder(post, pi) + "_slide" + String(si + 1).padStart(2, "0") + ".jpg";
 async function slideBlob(pi, si, fmt) {
   await fontsReady; const c = document.createElement("canvas"); paint(c, pi, si, 1, fmt);
@@ -1207,7 +1346,7 @@ async function zipPosts(indexes, btn) {
 /* ============ bulk content parsing ============ */
 const KEY_ALIAS = { title: "topic", post: "topic", label_top: "kicker", tag: "kicker", pill: "badge", image: "graphic", art: "graphic", picture: "graphic", tags: "hashtags", hashtag: "hashtags", "send to": "send",
   tip: "try", do: "try", action: "try", "try this": "try", practice: "try", check: "list", checklist: "list", bullets: "list", number: "stat", fact: "stat", vs: "swap", compare: "swap", statement: "line", quote: "line", screen: "app", scan: "app", close: "cta", end: "cta", closing: "cta", nutrition: "label" };
-const META = ["topic", "kicker", "badge", "graphic", "caption", "hashtags", "send"];
+const META = ["topic", "kicker", "badge", "graphic", "caption", "hashtags", "send", "id", "kind"];
 const MODS = ["sub", "source", "note", "body", "value"];
 const str = (v, max) => String(v == null ? "" : v).replace(/\s+/g, " ").trim().slice(0, max || 400);
 function rowKey(v) { v = String(v || "").toLowerCase(); if (/serv/.test(v)) return "serving"; if (/calor/.test(v)) return "calories"; if (/fiber|fibre/.test(v)) return "fiber"; if (/added/.test(v)) return "added"; if (/sugar/.test(v)) return "sugars"; if (/protein/.test(v)) return "protein"; if (/sodium|salt/.test(v)) return "sodium"; if (/\bfat/.test(v)) return "fat"; return "carbs"; }
@@ -1253,6 +1392,8 @@ function buildPosts(groups, warnings) {
       else if (key === "caption") post.caption = (post.caption ? post.caption + "\n" : "") + whole;
       else if (key === "hashtags") tags = tags.concat(whole.split(/[\s,]+/).filter(Boolean));
       else if (key === "send") post.send = str(whole, 110);
+      else if (key === "id") post.id = str(whole, 24);
+      else if (key === "kind") post.kind = str(whole, 24).toLowerCase();
       else if (MODS.includes(key)) { const last = post.slides[post.slides.length - 1]; if (!last) { warn('"' + e.key + '" needs a slide before it', e.line); return; }
         if (key === "source") last.source = str(/^source\s*:/i.test(whole) ? whole : "Source: " + whole, 90);
         else if (key === "note" && last.type === "swap") last.note = str(whole, 160);
@@ -1340,7 +1481,8 @@ function parseJson(data, warnings) {
   const out = [];
   arr.forEach((p, i) => {
     if (!p || !Array.isArray(p.slides)) { warnings.push("Post " + (i + 1) + " has no slides."); return; }
-    const post = { topic: str(p.topic, 120), kicker: str(p.kicker, 28), slides: p.slides.map(cleanSlide).filter(Boolean), caption: str(p.caption, 600), send: /^send\b/i.test(str(p.send)) ? str(p.send, 110) : "", hook_type: str(p.hook_type, 20) };
+    const post = { topic: str(p.topic, 120), kicker: str(p.kicker, 28), slides: p.slides.map(cleanSlide).filter(Boolean), caption: String(p.caption == null ? "" : p.caption).trim().slice(0, 900), send: /^send\b/i.test(str(p.send)) ? str(p.send, 110) : "", hook_type: str(p.hook_type, 20) };
+    if (p.id) post.id = str(p.id, 24); if (p.kind) post.kind = str(p.kind, 24).toLowerCase();
     if (!post.slides.filter((x) => x.type !== "cta").length) { warnings.push("Post " + (i + 1) + " has no usable slides."); return; }
     out.push(finishPost(post, str(p.badge, 24), ARTS.includes(p.art || p.graphic) ? (p.art || p.graphic) : "", Array.isArray(p.hashtags) ? p.hashtags : typeof p.hashtags === "string" ? p.hashtags.split(/[\s,]+/) : [], (m) => warnings.push((post.topic || "Post " + (i + 1)) + ": " + m)));
   });
@@ -1363,6 +1505,7 @@ function addPosts(posts) {
 function makeSlides() {
   const { posts, warnings } = parseContent($("content").value);
   if (!posts.length) { setStatus(warnings[0] || "No posts found. Start each post with a line beginning with #.", true); return; }
+  if (posts.length > LIB_MIN) { intoLibrary(posts, "the box"); return; }
   addPosts(posts);
   const flagged = posts.filter((p) => lint(p).length).length;
   setStatus(posts.length + " post" + (posts.length > 1 ? "s" : "") + " made." + (flagged ? " " + flagged + " ha" + (flagged > 1 ? "ve" : "s") + " wording to check, shown in red under the slides." : "") + (warnings.length ? " Skipped: " + warnings.slice(0, 3).join("; ") + (warnings.length > 3 ? "; and " + (warnings.length - 3) + " more." : ".") : ""), !!warnings.length && !posts.length);
@@ -1766,6 +1909,99 @@ async function generate() {
   } finally { abortCtl = null; state.busy = false; $("go").disabled = false; $("stop").hidden = true; updateBar(); }
 }
 
+/* ============ video ============ */
+const VIDEO_CHUNK = 7, TRACKS = SopivaMusic.STYLES.map((x) => x[0]).filter((k) => k !== "none"), TRACK_NAME = Object.fromEntries(SopivaMusic.STYLES);
+let actx = null, trackBag = [];
+function nextTrack() { const m = $("vidMusic").value; if (m !== "random") return m; if (!trackBag.length) { trackBag = TRACKS.slice(); for (let i = trackBag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [trackBag[i], trackBag[j]] = [trackBag[j], trackBag[i]]; } } return trackBag.pop(); }
+function pickMime(withAudio) {
+  const list = withAudio ? ["video/mp4;codecs=avc1.640028,mp4a.40.2", "video/mp4;codecs=avc1.4D4028,mp4a.40.2", "video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4;codecs=avc1,mp4a.40.2", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm"] : ["video/mp4;codecs=avc1.640028", "video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9", "video/webm"];
+  return list.find((m) => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || "";
+}
+const easeInOut = (p) => p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+async function recordPost(pi, onTick) {
+  await fontsReady;
+  const post = state.posts[pi], fmt = $("format").value, H = (FORMATS[fmt] || FORMATS.tiktok).h;
+  const imgs = post.slides.map((_, si) => { const c = document.createElement("canvas"); paint(c, pi, si, 1, fmt); return c; });
+  const hold = parseFloat($("vidHold").value) || 2.5, mode = $("vidTrans").value, T = mode === "cut" ? 0 : 0.55;
+  const durs = imgs.map((_, i) => i === imgs.length - 1 ? hold + 1.5 : hold), starts = []; let acc = 0; durs.forEach((d) => { starts.push(acc); acc += d; }); const total = acc;
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const ctx = cv.getContext("2d");
+  const put = (img, sc, dx, alpha) => { ctx.save(); ctx.globalAlpha = alpha; ctx.translate(W / 2 + dx, H / 2); ctx.scale(sc, sc); ctx.drawImage(img, -W / 2, -H / 2); ctx.restore(); };
+  const draw = (t) => {
+    let i = starts.length - 1; while (i > 0 && t < starts[i]) i--;
+    const u = t - starts[i], d = durs[i], z = 1 + 0.028 * Math.min(1, u / (d + T)), next = imgs[i + 1], p = next && T && u > d - T ? easeInOut((u - (d - T)) / T) : 0;
+    ctx.fillStyle = "#0C3320"; ctx.fillRect(0, 0, W, H);
+    if (!p) put(imgs[i], z, 0, 1);
+    else if (mode === "slide") { put(imgs[i], z, -p * W, 1); put(next, 1, (1 - p) * W, 1); }
+    else if (mode === "fade") { put(imgs[i], z, 0, 1); put(next, 1, 0, p); }
+    else { put(imgs[i], z + 0.18 * p, 0, 1 - p); put(next, 1 + 0.1 * (1 - p), 0, p); }
+  };
+  const stream = cv.captureStream(30), track = nextTrack(); let dest = null;
+  if (track !== "none") { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); await actx.resume(); const out = actx.createMediaStreamDestination(); stream.addTrack(out.stream.getAudioTracks()[0]);
+    const comp = actx.createDynamicsCompressor(); comp.threshold.value = -26; comp.ratio.value = 4; comp.attack.value = 0.01; comp.release.value = 0.25;
+    const lift = actx.createGain(); lift.gain.value = 1.9; const lim = actx.createDynamicsCompressor(); lim.threshold.value = -4; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.002; lim.release.value = 0.1;
+    comp.connect(lift).connect(lim).connect(out); dest = comp; }
+  const mime = pickMime(!!dest); if (!mime) throw new Error("This browser can't record video. Use Chrome or Safari.");
+  const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 8000000, audioBitsPerSecond: 160000 }), chunks = [];
+  rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); }; const stopped = new Promise((r) => { rec.onstop = r; });
+  draw(0); rec.start(250);
+  const lead = 0.12, nodes = dest ? SopivaMusic.scheduleMusic(actx, dest, track, actx.currentTime + lead, 0, total, parseFloat($("vidVol").value) || 0.5) : [], t0 = performance.now() + lead * 1000;
+  await new Promise((res) => { const step = () => { const t = Math.max(0, (performance.now() - t0) / 1000); draw(Math.min(t, total)); if (onTick) onTick(Math.min(1, t / total)); if (t >= total + 0.2) return res(); requestAnimationFrame(step); }; requestAnimationFrame(step); });
+  rec.stop(); await stopped; nodes.forEach((n) => { try { n.stop(); } catch (e) { /* done */ } }); stream.getVideoTracks().forEach((t) => t.stop());
+  imgs.forEach((c) => { c.width = 0; c.height = 0; });
+  const type = mime.split(";")[0]; return { blob: new Blob(chunks, { type }), ext: type.includes("mp4") ? "mp4" : "webm", track, secs: total };
+}
+async function videoForPost(pi, btn) {
+  if (state.busy) { setStatus("A video is already recording. Wait for it to finish.", true); return; }
+  state.busy = true; updateBar(); const post = state.posts[pi], label = btn.textContent; btn.disabled = true;
+  if (document.hidden) setStatus("Keep this tab in front while the video records.", true);
+  try { const v = await recordPost(pi, (p) => { btn.textContent = "Recording " + Math.min(99, Math.round(p * 100)) + "%"; });
+    if (post.video) URL.revokeObjectURL(post.video.url); post.video = Object.assign(v, { url: URL.createObjectURL(v.blob) }); setStatus("Video ready under the post: " + (post.topic || "post") + "."); }
+  catch (e) { setStatus((e && e.message) || "The video could not be made.", true); }
+  finally { state.busy = false; btn.disabled = false; btn.textContent = label; render(); }
+}
+async function videosZip() {
+  if (state.busy) return; if (!window.JSZip) { setStatus("The ZIP library did not load. Reload the page.", true); return; }
+  const idx = []; for (let i = state.posts.length - 1; i >= 0 && idx.length < VIDEO_CHUNK; i--) { const p = state.posts[i]; if (!p.example && !p.videoSaved) idx.push(i); }
+  if (!idx.length) return; state.busy = true; const btn = $("vidAll"); btn.hidden = false; btn.disabled = true;
+  try {
+    const zip = new JSZip(), names = [];
+    for (let k = 0; k < idx.length; k++) { const pi = idx[k], post = state.posts[pi];
+      const v = await recordPost(pi, (p) => { btn.textContent = "Recording " + (k + 1) + " of " + idx.length + ", " + Math.round(p * 100) + "%"; });
+      if (post.video) URL.revokeObjectURL(post.video.url); post.video = Object.assign(v, { url: URL.createObjectURL(v.blob) });
+      const base = postFolder(post, pi); zip.file(base + "." + v.ext, v.blob); zip.file(base + ".txt", post.caption || ""); names.push(base); }
+    btn.textContent = "Packing the ZIP…";
+    const blob = await zip.generateAsync({ type: "blob", compression: "STORE" });
+    if (await offer(slug(brandName()) + "_" + idx.length + "_videos.zip", blob, null)) { idx.forEach((i) => { state.posts[i].videoSaved = true; }); setStatus(idx.length + " videos saved, each with its caption file."); }
+  } catch (e) { setStatus((e && e.message) || "The videos could not be made.", true); }
+  finally { state.busy = false; btn.disabled = false; saveStore(); render(); }
+}
+
+/* ============ library for big files ============ */
+const LIB_MIN = 40; let library = [], usedIds = new Set();
+async function loadLibrary() { library = (await idb.get("library")) || []; usedIds = new Set((await idb.get("used")) || []); showLibrary(); }
+function showLibrary() {
+  $("libBox").hidden = !library.length; if (!library.length) return;
+  $("libCount").textContent = library.length.toLocaleString("en-US");
+  const sel = $("libKind"), cur = sel.value, counts = {}; library.forEach((p) => { const k = p.kind || "other"; counts[k] = (counts[k] || 0) + 1; });
+  sel.textContent = ""; sel.append(el("option", { value: "", text: "All kinds (" + library.length.toLocaleString("en-US") + ")" }));
+  Object.keys(counts).sort((a, b) => counts[b] - counts[a]).forEach((k) => sel.append(el("option", { value: k, text: (VOICES[k] ? VOICES[k].name : k) + " (" + counts[k] + ")" })));
+  sel.value = counts[cur] ? cur : ""; $("libNext").textContent = "Make next " + $("libBatch").value;
+}
+function intoLibrary(posts, from) {
+  const fresh = posts.filter((p) => !(p.id && usedIds.has(p.id))), skipped = posts.length - fresh.length;
+  library = fresh; idb.set("library", library); showLibrary();
+  setStatus(fresh.length.toLocaleString("en-US") + " posts from " + from + " are in your library." + (skipped ? " " + skipped + " you already made were skipped." : "") + " Choose Make next " + $("libBatch").value + " to turn the first batch into slides.");
+}
+function libNext() {
+  const n = parseInt($("libBatch").value, 10) || 21, k = $("libKind").value, take = [];
+  library = library.filter((p) => { if (take.length < n && (!k || (p.kind || "other") === k)) { take.push(p); return false; } return true; });
+  if (!take.length) return; take.forEach((p) => { if (p.id) usedIds.add(p.id); });
+  idb.set("used", Array.from(usedIds).slice(-50000)); idb.set("library", library);
+  addPosts(take.reverse().map((p) => JSON.parse(JSON.stringify(p)))); showLibrary();
+  setStatus(take.length + " posts made from your library. " + library.length.toLocaleString("en-US") + " still waiting.");
+  $("posts").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 /* ============ wiring ============ */
 function exampleFrom(sampleText) { const r = parseContent(sampleText.split("\n# ").slice(0, 1).join("\n# ")); const p = r.posts[0]; if (p) { p.example = true; p.n = 0; } return p; }
 function showShots() { $("clearShots").hidden = !state.shots.length; $("shotsNote").textContent = state.shots.length ? state.shots.length + " screenshot" + (state.shots.length > 1 ? "s" : "") + " ready: " + state.shots.map((x, i) => (i + 1) + ". " + x.name).join(", ") + ". Put a name or number in an app slide's screenshot field." : "Without screenshots, app slides draw a Sopiva result screen. To use a screenshot, put its file name or number in the slide's screenshot field."; }
@@ -1773,8 +2009,20 @@ function download(name, text, type) { offer(name, new Blob([text], { type: type 
 function init() {
   $("formatHelp").textContent = $("formatTxt").textContent;
   loadStore(); loadHist();
+  SopivaMusic.STYLES.forEach(([k, n]) => { if (k !== "none") $("vidMusic").append(el("option", { value: k, text: n })); }); $("vidMusic").append(el("option", { value: "none", text: "No music" }));
+  try { const s = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); if (s.vidMusic) $("vidMusic").value = s.vidMusic; } catch (e) { /* ignore */ }
   if (!state.posts.length) { const ex = exampleFrom($("sampleTxt").textContent); if (ex) state.posts = [ex]; }
   render(); fontsReady.then(render);
+  if (legacyPosts) saveStore();
+  else idb.get("posts").then((sv) => { if (sv && Array.isArray(sv.posts) && sv.posts.length) { state.posts = sv.posts.filter((p) => p && Array.isArray(p.slides)); state.counter = Math.max(state.counter, sv.counter || 0); render(); } });
+  loadLibrary();
+  $("libNext").addEventListener("click", libNext);
+  $("libBatch").addEventListener("change", () => { saveStore(); showLibrary(); });
+  $("libKind").addEventListener("change", showLibrary);
+  $("libShuffle").addEventListener("click", () => { for (let i = library.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [library[i], library[j]] = [library[j], library[i]]; } idb.set("library", library); setStatus("Library shuffled. The next batch is a fresh mix."); });
+  $("libClear").addEventListener("click", () => { library = []; idb.set("library", []); showLibrary(); setStatus("Library emptied. Posts you already made stay in the list below."); });
+  $("vidAll").addEventListener("click", videosZip);
+  for (const id of ["vidHold", "vidTrans", "vidMusic", "vidVol"]) $(id).addEventListener("change", saveStore);
   for (const id of ["style", "fill", "motif", "artLevel", "format"]) $(id).addEventListener("change", () => { saveStore(); render(); });
   for (const id of ["brand", "kickerDefault", "tagline", "subtitle", "bigLine", "button", "disclaimer", "handle"]) $(id).addEventListener("input", () => { saveStore(); render(); });
   $("sendLine").addEventListener("change", () => { saveStore(); render(); });
@@ -1784,7 +2032,10 @@ function init() {
   $("tplTxt").addEventListener("click", () => download("sopiva-slides-template.txt", $("formatTxt").textContent + "\n\n----- example -----\n\n" + $("sampleTxt").textContent.trim() + "\n"));
   $("tplCsv").addEventListener("click", () => download("sopiva-slides-template.csv", $("templateCsv").textContent.trim() + "\n", "text/csv"));
   $("contentFile").addEventListener("change", async (ev) => { const f = ev.target.files && ev.target.files[0]; if (!f) return;
-    try { const t = await f.text(); $("content").value = t.slice(0, 400000); saveStore(); const r = parseContent(t); setStatus("Loaded " + f.name + ": " + r.posts.length + " post" + (r.posts.length === 1 ? "" : "s") + " found. Choose Make slides."); } catch (e) { setStatus("That file could not be read as text.", true); } ev.target.value = ""; });
+    try { const t = await f.text(), r = parseContent(t);
+      if (r.posts.length > LIB_MIN) intoLibrary(r.posts, f.name);
+      else { $("content").value = t.slice(0, 100000); saveStore(); setStatus("Loaded " + f.name + ": " + r.posts.length + " post" + (r.posts.length === 1 ? "" : "s") + " found. Choose Make slides." + (r.warnings.length ? " Note: " + r.warnings[0] : ""), !r.posts.length); }
+    } catch (e) { setStatus("That file could not be read.", true); } ev.target.value = ""; });
   $("copyPrompt").addEventListener("click", copyPrompt);
   $("ideas").addEventListener("click", () => { const v = VOICES[$("voice").value] || VOICES.basics, pool = v.ideas.slice();
     for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
