@@ -70,3 +70,19 @@ def parse_txt(text, origin=""):
         elif key == "#": cur["tags"] = [x.strip() for x in rest.split(",") if x.strip()]
         else: raise ValueError(f"{origin}:{ln} unknown line type {key!r}")
     flush()
+
+
+def closeup(kind, name, art, portion, carbs, fiber, src, hook, sub, cmp, t1, t2, pair, tr, trs, send, cap, tags):
+    """One food, 9 slides: hook, carbs, carb choices, fiber (or size note), swap, two tips, pairing line, try."""
+    ch = round(carbs / 15 * 2) / 2
+    slides = [H(hook, sub, art, "Food close-up"), S(f"{carbs:g} g", f"carbs in {portion}", "", src, art)]
+    if carbs >= 8:
+        slides.append(S(f"{ch:g}", f"carb choice{'' if ch == 1 else 's'} in {portion}", "One carb choice is 15 g.", CDC))
+    else:
+        slides.append(S("under ½", f"carb choice in {portion}", "One carb choice is 15 g.", CDC))
+    if fiber is None:
+        slides.append(P("Sizes vary", f"The number above is for {portion}. Bigger servings scale up from there."))
+    else:
+        slides.append(S(f"{fiber:g} g", "fiber in the same portion", "More fiber usually means a fuller, slower meal." if fiber >= 3 else "Add fiber from vegetables or beans alongside.", src))
+    slides += [SW(*cmp), P(*t1), P(*t2), LN(pair, ""), T(tr, trs)]
+    post(kind, f"{name}, up close", "Food close-up", slides, send, cap, tags)

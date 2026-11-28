@@ -7,13 +7,16 @@ import posts_a, posts_b, posts_c, posts_d, posts_e, posts_f  # noqa: F401  (each
 import glob, importlib
 from lib import parse_txt
 HERE = os.path.dirname(os.path.abspath(__file__))
-SEGMENTS = [len(POSTS)]  # first batch (posts_a..f) keeps ids SV-0001..; each later batch file is appended in order
-for fn in sorted(glob.glob(os.path.join(HERE, "batches", "*"))):
-    if fn.endswith("__init__.py"): continue
+SEGMENTS = [len(POSTS)]  # first batch (posts_a..f) keeps ids SV-0001..; later batches (b2_*, b3_*, ...) follow in order
+files = [f for f in sorted(glob.glob(os.path.join(HERE, "batches", "*"))) if f.endswith((".txt", ".py")) and not f.endswith("__init__.py")]
+prev = None
+for fn in files:
+    group = os.path.basename(fn).split("_")[0]
+    if prev is not None and group != prev: SEGMENTS.append(len(POSTS))
+    prev = group
     if fn.endswith(".txt"): parse_txt(open(fn, encoding="utf-8").read(), os.path.basename(fn))
-    elif fn.endswith(".py"): importlib.import_module("batches." + os.path.basename(fn)[:-3])
-    else: continue
-    SEGMENTS.append(len(POSTS))
+    else: importlib.import_module("batches." + os.path.basename(fn)[:-3])
+if prev is not None: SEGMENTS.append(len(POSTS))
 
 BANNED = re.compile(r"\b(safe|unsafe|allowed|forbidden|cheat\w*|bad|guilt\w*|healthy|unhealthy|healthier|junk|poor|worst|avoid\w*|harmful|toxic|dangerous|approved|recommended|superfood\w*|detox\w*|miracle|guarantee\w*)\b", re.I)
 CLAIM = re.compile(r"\b(controls?|controlling|manag(e|es|ed|ing)|treats?|treating|treatment|cur(e|es|ed|ing)|prevents?|preventing|revers(e|es|ed|ing)|heals?|dose|dosing|lowers?\s+(your\s+)?(blood|glucose|a1c|sugar)|spike[- ]free|won'?t\s+spike|no\s+spikes?)\b", re.I)
