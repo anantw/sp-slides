@@ -122,7 +122,7 @@ F = [
   ("Check the serving", "Many bags list ¼ or ⅓ cup."),
   "Use it as a topping on plain yogurt.", "Use granola as a *topping* this week.", "",
   "Send this to the granola fan.", "Granola as a bowl or a topping?", ["breakfastideas", "granola"]),
- ("breakfast", "Bagel", "bread", "1 toasted bagel", 57, None, FS, "One bagel can have the carbs of *four slices of bread*.", "",
+ ("breakfast", "Bagel", "bread", "1 toasted bagel", 57, None, FS, "A bakery bagel is *about 57 g* of carbs.", "",
   ("1 bagel", "57 g", "½ bagel + eggs", "about 29 g", "Still a bagel morning.", FS),
   ("Bakery bagels are big", "Some are much larger than the label size."),
   ("Scoop it", "Some shops scoop the inside out."),

@@ -12,15 +12,16 @@ One self-contained page: open `index.html`, or turn on GitHub Pages for this rep
 To get new content written, pick a kind of post, choose **Fill with ideas for this kind**, then
 **Copy prompt for any AI chat** and paste the answer back into the content box.
 
-## Post library (151 hand-written posts)
-- `content/sopiva-posts.json`: 151 posts, each written one by one. Every post has 8 or 9 slides plus the closing slide: a hook, 6 or 7 content slides (big numbers with a source line, swaps, label close-ups, myths, checklists, tips) and a try-this slide. Ids run SV-0001 to SV-0151, ordered so any batch of 7 or 21 mixes kinds.
-- Kinds: carb basics and food close-ups, swaps, myths, newly diagnosed, everyday life, holidays, eating out, drinks, sweets, breakfast, culture, budget, family, travel, caregivers, surprising facts, this vs that, relatable, label claims, and the app.
+## Post library (1,000 posts)
+- `content/sopiva-posts.json`: 1,000 posts, each written for its own topic (no templates). Every post has 8 or 9 slides plus the closing slide: a hook, 6 or 7 content slides (big numbers with a source line, swaps, label close-ups, myths, checklists, tips) and a try-this slide.
+- Ids run SV-0001 to SV-1000. SV-0001 to SV-0151 are the first batch and never change; each later batch is appended, mixed by kind so any run of 7 or 21 posts varies.
+- Kinds (20): carb basics and food close-ups, swaps, myths, newly diagnosed, everyday life, holidays, eating out, drinks, sweets, breakfast, culture, budget, family, travel, caregivers, surprising facts, this vs that, relatable, label claims, and the app.
 - `content/sopiva-posts.csv`: the same posts, one row per slide, for Google Sheets.
 - The tool loads the library from the site on first visit, and on later visits it notices when the file on the site has changed and swaps in the new library (start number resets when the id prefix changes). **Load the Sopiva post library** reloads it by hand.
 - Each browser remembers which posts it made. On another laptop, type the next post number under **Start from post number**.
-- Numbers come from USDA FoodData Central (directly or via USDA-based listings), the FDA, CDC, the American Diabetes Association, Texas A&M AgriLife Extension, Michigan Medicine and Medtronic Diabetes' holiday carb list, checked 28 Nov 2026. Spot-check before posting.
+- Numbers come from USDA FoodData Central (directly or via USDA-based listings), the FDA (label rules and the raw fruit and vegetable posters), CDC carb choices, the American Diabetes Association, UCSF, UMass Memorial (alcohol), Texas A&M AgriLife, Michigan Medicine, Michigan State and Nebraska Extension, and Medtronic Diabetes' holiday carb list, checked November 2026. Spot-check before posting.
 - App posts state only the facts in the tool's "About the app" box.
-- To add or change posts: edit `content/source/posts_*.py` (helpers in `lib.py`), then run `python3 content/source/build.py --write` from the repo root. The build refuses to write if any post breaks the rules (slide count, banned or claim words, unsourced numbers, long or repeated hooks).
+- Source files: `content/source/posts_*.py` (batch 1) and `content/source/batches/` (later batches; `.txt` in a compact one-line-per-slide format described in `lib.py`, `.py` for food close-ups). Run `python3 content/source/build.py --write` from the repo root. The build refuses to write if any post breaks the rules (slide count, banned or claim words, unsourced numbers, long or repeated hooks, repeated topics).
 
 ## Videos
 Each post has **Make video**: its slides become an MP4 (WebM in browsers without MP4 recording), 2 to 3.5 seconds per slide, with a slide, fade or zoom move and one of six generated music tracks. **Make 7 videos as ZIP** records several in a row. Recording is real time, so keep the tab in front.
