@@ -1,0 +1,924 @@
+// Batch 3, part 1.
+
+@ basics | Total carbs vs net carbs | Label school
+h The label says *Total Carbohydrate*. What about net carbs? | | label
+l carbs | Total Carbohydrate | Starch, sugars and fiber together. This is the number on every label.
+l fiber | Dietary Fiber | Part of the total. Your body doesn't fully digest it.
+p Net carbs | Some people subtract fiber from the total. It is not an official label number.
+s 41 g | total carbs in 1 cup of black beans | 15 g of that is fiber. | US | bowl
+s 45 g | total carbs in 1 cup of white rice | Under 1 g of fiber. | US | bowl
+p Ask your care team | They can tell you which number to use in your plan.
+t Compare *fiber to total carbs* on two foods tonight. | Which has more fiber?
+> Send this to someone confused by net carbs.
+c Total or net carbs? Which do you count?
+# nutritionlabel, fiber
+
+@ basics | Root vegetables compared | Carb basics
+h Carrots, beets and parsnips: *not all roots count the same*. | | plate
+s 12 g | carbs in 1 cup of chopped raw carrots | With 3.6 g of fiber. | FS
+s 13 g | carbs in 1 cup of beets | With 3.8 g of fiber. | FS
+s 24 g | carbs in 1 cup of parsnips | With 6.5 g of fiber. | FS
+s 37 g | carbs in 1 medium baked potato | | US | plate
+p Parsnips and potatoes are starchy | They go in the carb quarter.
+p Carrots and beets sit in between | A cup is under one carb choice.
+t Roast a tray of *carrots and beets* this week. | Count the parsnips as your carb.
+> Send this to your root-vegetable roasting friend.
+c Which root vegetable do you cook most?
+# vegetables, carbcounting
+
+@ basics | The salad bowl ladder | Carb basics
+h Build a big salad: *the base has almost no carbs*. | | bowl
+s 1 g | carbs in 1 cup of raw spinach | | FS
+s 2.3 g | carbs in 1 cup of raw mushrooms | | FS
+s 7 g | carbs in 1 cup of chopped tomatoes | | FS
+s 4 g | carbs in 1 cup of zucchini | | FS
+p Toppings add up | Croutons, dried fruit and candied nuts carry most of the carbs.
+p Add protein | Chicken, eggs, beans or tuna make it a meal.
+t Build a *big salad* for lunch with a protein. | Go light on the crunchy toppings.
+> Send this to your salad-for-lunch friend.
+c What goes in your favorite salad?
+# salads, lunchideas
+
+@ basics | Beans compared | Carb basics
+h Black beans, chickpeas or lentils: *the cup-for-cup numbers*. | | bowl
+s 41 g | carbs in 1 cup of black beans | With 15 g of fiber. | US | bowl
+s 45 g | carbs in 1 cup of cooked chickpeas | With 12.5 g of fiber. | FS | bowl
+s 37 g | carbs in 1 cup of cooked lentils | With about 15 g of fiber. | FS | bowl
+s ½ cup | of beans or lentils is one carb choice | | CDC
+p All bring protein | Beans are protein and carb in one.
+p Half a cup is a portion | Next to vegetables and another protein.
+t Add *half a cup of beans* to a meal this week. | Any kind.
+> Send this to someone who wants more fiber.
+c Black beans, chickpeas or lentils?
+# beans, fiber
+
+@ basics | Plant milks vary | Carb basics
+h Plant milks can beat or match cow's milk. *Read the carton.* | | drink
+s 12 g | carbs in 1 cup of cow's milk | | MICH | drink
+p Plant milks vary | They can have more or less than 12 g per cup.
+l carbs | Check Total Carbohydrate | Unsweetened versions are usually lower.
+l added | Check added sugars | Original and vanilla often add sugar.
+l protein | Check protein | Soy milk usually has more protein than almond or oat.
+p Shake before pouring | Some nutrients settle at the bottom.
+t Compare *two plant milks* at the store. | Unsweetened vs original.
+> Send this to someone choosing a plant milk.
+c Which plant milk do you use?
+# plantmilk, nutritionlabel
+
+@ basics | Measuring cup week | Portion check
+h Use *measuring cups* for one week. You'll see portions forever. | | bowl
+p Why one week | Your eyes learn the size fast.
+p Rice and pasta | Measure cooked portions.
+s 45 g | carbs in 1 cup of white rice | | US | bowl
+p Cereal | Pour your usual, then measure it.
+p Snacks | Measure chips and nuts once.
+s 14 g | carbs in 1 ounce of potato chips | | FS | box
+t Use *measuring cups* at every meal this week. | Then go back to eyeballing.
+> Send this to someone who guesses portions.
+c Have you ever measured your portions?
+# portioncontrol, carbcounting
+
+@ basics | Snacks that are one carb choice | Snack basics
+h Snacks that are *about one carb choice* each. | | bowl
+s 3 cups | of popcorn is one carb choice | | CDC | bowl
+s 8 | animal crackers is one carb choice | | CDC | box
+s 3 | graham cracker squares is one carb choice | | CDC | box
+s 2 | rice cakes, 4 inches across, is one carb choice | | CDC
+s 1 | small apple is about one carb choice | | CDC | apple
+p Add protein | Pair any of these with cheese, nuts or yogurt.
+t Pick *one snack* from this list for tomorrow. | Add a protein.
+> Send this to your snack buddy.
+c Which one-choice snack is your favorite?
+# snackideas, carbcounting
+
+@ swaps | Granola to oatmeal | Smart swap
+h Swap ½ cup granola for *1 cup of oatmeal*. | | bowl
+s 40 g | carbs in ½ cup of granola | | FS | bowl
+s 28 g | carbs in 1 cup of cooked oatmeal | With about 4 g of fiber. | US | bowl
+w ½ cup granola | 40 g carbs | 1 cup oatmeal | 28 g carbs | A bigger, warmer bowl. | US
+p Keep the crunch | A spoon of granola on top of oatmeal.
+p Add nuts | Walnuts or almonds for crunch and protein.
+p Batch cook | Cook a pot of oats for the week.
+t Swap granola for *a bowl of oatmeal* this week. | Top with a spoon of granola.
+> Send this to your granola-loving friend.
+c Granola or oatmeal?
+# smartswap, breakfastideas
+
+@ swaps | Big wrap to corn tortillas | Smart swap
+h A 10-inch wrap is *three carb choices*. Two tortillas, about 1.5. | | bread
+s ⅓ | of a 10-inch flour tortilla is one carb choice | | CDC | bread
+s 11 g | carbs in a 6-inch corn tortilla | | TAMU | bread
+w 10-inch flour wrap | about 45 g | 2 corn tortillas | 22 g carbs | Two tacos instead of one wrap. | CDC
+p Same fillings | Chicken, vegetables and salsa.
+p Lettuce wrap option | Use big lettuce leaves for the same filling.
+p Check the package | Wrap sizes and carbs vary by brand.
+t Swap your wrap for *two corn tortillas* this week. | Make two tacos.
+> Send this to your wrap-for-lunch friend.
+c Wraps or tacos?
+# smartswap, lunchideas
+
+@ swaps | Mango to berries | Smart swap
+h A whole mango is *about 35 g*. Strawberries: 12 per cup. | | berries
+s 35 g | carbs in 1 whole mango | | FS
+s 12 g | carbs in 1 cup of strawberry halves | | FS | berries
+w 1 mango | 35 g carbs | ½ mango + ½ cup berries | about 24 g | Keep the mango taste. | FS
+p Mango is still great | Share it or have half.
+p Frozen mixes | Frozen mango and berry mixes work in yogurt.
+p Pair with protein | Mango with Greek yogurt.
+t Have *half a mango* with berries this week. | Save the other half.
+> Send this to your mango-loving friend.
+c Mango or berries?
+# smartswap, fruit
+
+@ swaps | Grapes to strawberries | Smart swap
+h ¾ cup of grapes vs 8 strawberries: *23 g vs 11 g*. | | berries
+s 23 g | carbs in ¾ cup of grapes | | FDAF
+s 11 g | carbs in 8 medium strawberries | With 2 g of fiber. | FDAF | berries
+w ¾ cup grapes | 23 g carbs | 8 strawberries | 11 g carbs | Same snack size. | FDAF
+p Grapes are easy to overeat | Count them into a bowl.
+p Frozen grapes | Eat slowly as a dessert.
+p Mix them | Half grapes, half strawberries.
+t Swap grapes for *strawberries* at one snack this week. | Or mix half and half.
+> Send this to your grape-snacking friend.
+c Grapes or strawberries?
+# smartswap, fruit
+
+@ swaps | Half zucchini noodles | Smart swap
+h Mix rice noodles with zucchini noodles. *Same bowl, fewer carbs.* | | bowl
+s 44 g | carbs in 1 cup of cooked rice noodles | | FS | bowl
+s 4 g | carbs in 1 cup of zucchini | | FS
+w 2 cups rice noodles | 88 g carbs | 1 cup noodles + 1 cup zucchini noodles | about 48 g | Same big bowl. | FS
+p Spiralize or buy them | Many stores sell zucchini noodles ready to cook.
+p Cook them briefly | One or two minutes keeps them from getting soggy.
+p Works with pasta too | Half spaghetti, half zucchini.
+t Try a *half noodle, half zucchini* bowl this week. | Same sauce.
+> Send this to your noodle-loving friend.
+c Have you tried zucchini noodles?
+# smartswap, noodles
+
+@ swaps | Pita to lettuce cups | Smart swap
+h A white pita is *about 33 g*. Lettuce cups, nearly zero. | | bread
+s 33 g | carbs in 1 white pita | | FS | bread
+s ½ | pita is one carb choice | | CDC | bread
+w 1 whole pita | 33 g carbs | ½ pita + lettuce cups | about 17 g | Keep some pita. | FS
+p Romaine or butter lettuce | Sturdy leaves hold falafel or chicken.
+p Hummus on the side | 3 g per tablespoon.
+p Salad plate | Put the filling on a salad instead.
+t Try *half a pita* with lettuce cups this week. | Keep your favorite filling.
+> Send this to your falafel friend.
+c Pita or lettuce cups?
+# smartswap, mediterraneanfood
+
+@ swaps | Smoothie banana swap | Smart swap
+h Swap a whole banana for *half a banana and berries*. | | berries
+s 27 g | carbs in 1 medium banana | | FS | apple
+s 15 g | carbs in 1 cup of raspberries | With 8 g of fiber. | FS | berries
+w 1 banana | 27 g carbs | ½ banana + ½ cup raspberries | about 21 g | Creamy and more fiber. | FS
+p Frozen banana halves | Freeze halves for smoothies.
+p Add protein | Greek yogurt or milk.
+p Skip juice | Use water or milk as the base.
+t Make your next smoothie with *half a banana*. | Add berries.
+> Send this to your smoothie friend.
+c What's in your smoothie?
+# smartswap, smoothies
+
+@ myths | Cut all carbs | Myth vs fact
+h Myth: *you have to cut all carbs*. | | plate
+m Carbs are the enemy. | Carb foods bring fiber, vitamins and energy. Portion is the key.
+p The plate method has a carb quarter | Rice, potatoes, bread, fruit or beans belong there.
+s 15 g | fiber in 1 cup of black beans | | US | bowl
+s 8 g | fiber in 1 cup of raspberries | | FS | berries
+p Choose fiber-rich carbs | Beans, whole grains, fruit and starchy vegetables.
+p Ask your care team | They can help set carb targets that fit you.
+t Put *one fiber-rich carb* on your plate today. | Beans, fruit or whole grain.
+> Send this to someone who fears every carb.
+c Did you think you had to cut all carbs?
+# foodmyths, diabetesbasics
+
+@ myths | Potatoes are off limits | Myth vs fact
+h Myth: *potatoes are off limits*. | | plate
+m You can never eat potatoes. | A medium potato fits in the carb quarter of a plate.
+s 37 g | carbs in 1 medium baked potato | | US | plate
+s 63 g | carbs in 1 large baked potato | | US | plate
+p Size matters | Pick a medium potato or share a large one.
+p Keep the skin | Much of the fiber is in the skin.
+p Top with protein | Chili, cottage cheese or chicken.
+t Have a *medium potato* with skin this week. | Top it with protein.
+> Send this to the potato lover.
+c Did you think potatoes were off the table?
+# foodmyths, potatoes
+
+@ myths | Brown sugar is better | Myth vs fact
+h Myth: *brown sugar is better* than white. | | cup
+m Brown sugar is lighter. | Brown sugar is white sugar with molasses. Carbs are about the same.
+s 12.5 g | carbs in 1 tablespoon of white sugar | | US
+p Both are added sugar | They count the same on labels.
+p Coconut sugar too | It is still sugar.
+p What helps | Use less of whichever you like.
+p Spices help | Cinnamon and vanilla make less sugar taste sweeter.
+t Use *a little less sugar* in your next recipe. | Add cinnamon.
+> Send this to the brown sugar fan.
+c Did you think brown sugar was better?
+# foodmyths, sweeteners
+
+@ myths | Agave and natural sweeteners | Myth vs fact
+h Myth: *agave is a free sweetener*. | | cup
+m Agave doesn't count. | Agave syrup is sugar and counts as added sugar.
+m Maple syrup is light. | Maple syrup has about 13 g per tablespoon.
+s 13 g | carbs in 1 tablespoon of maple syrup | | FS
+s 17 g | carbs in 1 tablespoon of honey | | US
+p All of these are added sugar | Honey, agave, maple and coconut sugar.
+p Measure it | A teaspoon is a third of a tablespoon.
+t Measure *one teaspoon* of your sweetener. | Use only that.
+> Send this to your agave-in-coffee friend.
+c Which sweetener do you use?
+# foodmyths, sweeteners
+
+@ myths | Smoothies are always light | Myth vs fact
+h Myth: *a smoothie is always a light choice*. | | berries
+m Smoothies are always light. | A fruit smoothie can carry as many carbs as a meal.
+s 33.5 g | carbs in 1 cup of fruit smoothie | Shop sizes are often 16 to 24 ounces. | FS
+s 27 g | carbs in 1 medium banana | | FS | apple
+p Juice bases add more | Juice adds sugar without fiber.
+p Build your own | One fruit, protein and a milk or water base.
+p Small size | Order the smallest cup.
+t Next smoothie, *order the small* or make it at home. | One fruit, plus protein.
+> Send this to your smoothie friend.
+c Do you drink smoothies?
+# foodmyths, smoothies
+
+@ myths | Popcorn is just a snack food | Myth vs fact
+h Myth: *popcorn is empty snack food*. | | bowl
+m Popcorn has no value. | Popcorn is a whole grain with fiber.
+s 19 g | carbs in 3 cups of air-popped popcorn | With nearly 4 g of fiber. | US | bowl
+s 3 cups | of popcorn is one carb choice | | CDC | bowl
+p The topping is the question | Butter, caramel and candy coatings change it.
+p Make it at home | Air-popped with a little oil.
+p Big bowl, small number | Three cups is a big bowl.
+t Make *3 cups of popcorn* at home this week. | Season it.
+> Send this to your movie night friend.
+c Did you know popcorn was a whole grain?
+# foodmyths, popcorn
+
+@ myths | Sweet potatoes are free | Myth vs fact
+h Myth: *sweet potatoes don't count*. | | plate
+m Sweet potatoes are a free vegetable. | A medium sweet potato has about 24 g of carbs.
+s 24 g | carbs in 1 medium baked sweet potato | | US | plate
+s 37 g | carbs in 1 medium white potato | | US | plate
+p They do bring fiber | About 3.8 g per medium potato.
+p Count them as your carb | In the carb quarter of the plate.
+p Watch the toppings | Brown sugar and marshmallows add more.
+t Count your *sweet potato* as your carb next time. | Skip the roll.
+> Send this to the sweet potato fan.
+c Did you think sweet potatoes were free?
+# foodmyths, potatoes
+
+@ newdx | Three-day food log | Just diagnosed
+h Write down *three days* of food. It teaches you a lot. | | label
+p What to write | Food, amount and time.
+p Include drinks | Coffee, juice and soda count.
+p No judging | Just write it down.
+p Look for patterns | Which meals are carb-heavy? Which drinks add up?
+s 39 g | carbs in a 12-ounce cola | Drinks often surprise people. | US | drink
+p Share it | Bring it to your care team.
+t Start a *three-day food log* today. | Use your phone notes.
+> Send this to someone just diagnosed.
+c Have you ever kept a food log?
+# newlydiagnosed, foodlog
+
+@ newdx | Carb choice math | Just diagnosed
+h Turn any label into *carb choices* with one step. | | label
+s 15 g | is one carb choice | | CDC
+p Divide by 15 | Total Carbohydrate divided by 15 equals carb choices.
+p Example: rice | 45 g in a cup divided by 15 is 3 choices.
+s 45 g | carbs in 1 cup of white rice | | US | bowl
+p Example: an apple | 19 g is a little over one choice.
+p Round it | Halves are close enough for most planning.
+t Do the *carb choice math* on one label tonight. | Divide by 15.
+> Send this to someone learning carb choices.
+c Do you count in grams or choices?
+# newlydiagnosed, carbcounting
+
+@ newdx | Telling your friends | Just diagnosed
+h How to tell your friends *without it becoming the topic*. | | plate
+p Keep it short | "I found out I have diabetes. I'm learning what works."
+p Say what helps | "Pick places with good salads" or "walk with me."
+p Say what doesn't | "Please don't comment on my plate."
+p Keep plans the same | Dinners out still work with a little planning.
+p You decide how much to share | It's your information.
+s 15 g | is one carb choice | Friends who learn this can help plan. | CDC
+t Tell *one friend* what would help. | Just one thing.
+> Send this to a friend you trust.
+c How did you tell your friends?
+# newlydiagnosed, friendship
+
+@ newdx | Feeling overwhelmed | Just diagnosed
+h Overwhelmed after diagnosis? *Do just one thing today.* | | cup
+p It's normal | A lot of new information comes at once.
+p One thing today | Read one label, or swap one drink, or take a walk.
+p Ask for help | Your care team and diabetes educators are there for questions.
+p Write down questions | They don't have to be answered today.
+p Sleep and water | Basics help everything feel more manageable.
+p Find others | Support groups help many people.
+t Pick *one thing* to do today. | Just one.
+> Send this to someone who just got the news.
+c What helped you feel less overwhelmed?
+# newlydiagnosed, support
+
+@ newdx | Total sugars vs added sugars | Just diagnosed
+h Two sugar lines on the label. *Here is the difference.* | | label
+l sugars | Total Sugars | All sugar, natural plus added.
+l added | Added Sugars | Sugar added during processing or cooking.
+p Natural sugar | Total Sugars minus Added Sugars.
+p For carb counting | Total Carbohydrate matters most. Sugars are part of it.
+s 50 g | is the Daily Value for added sugars | | FDA
+p Plain milk and fruit | Natural sugar, no added sugar.
+t Find a food with *both sugar lines* tonight. | Subtract to get natural sugar.
+> Send this to someone learning labels.
+c Did you know the label had two sugar lines?
+# newlydiagnosed, nutritionlabel
+
+@ newdx | Foods you can keep | Just diagnosed
+h After diagnosis, *you can keep these foods*. | | plate
+i Keep them | Bread, with portions; Fruit, whole; Rice and pasta, measured; Potatoes, medium; Dessert, planned
+s 13 g | carbs in 1 slice of bread | | FS | bread
+s 15 g | carbs in 1 medium orange | | FS | orange
+p Portion is the tool | Not banning foods.
+p Pairing helps | Carbs with protein and fiber.
+p Your favorites matter | A plan you can keep beats a perfect plan.
+t List *three favorite foods* you plan to keep. | Then plan their portions.
+> Send this to someone afraid of losing their favorite foods.
+c What food are you keeping no matter what?
+# newlydiagnosed, diabetesbasics
+
+@ newdx | First walking routine | Just diagnosed
+h Start with *a 10-minute walk* after one meal a day. | | cup
+p After dinner | Many people find it the easiest time.
+p Build up slowly | Add a few minutes each week.
+p Bring someone | A partner, friend or dog.
+p Comfortable shoes | That's all the gear you need.
+p Rainy days | Walk indoors or at a mall.
+p Ask your care team | They can suggest how much is right for you.
+t Take a *10-minute walk* after dinner tonight. | Set a reminder.
+> Send this to someone starting to move more.
+c When do you like to walk?
+# newlydiagnosed, walking
+
+@ life | Grocery delivery tips | Everyday life
+h Grocery delivery cuts *impulse buys*. Here is how to use it. | | box
+p Make a saved list | Your weekly staples in one click.
+p Read labels online | Most apps show nutrition facts.
+p Skip the impulse aisles | No checkout candy online.
+p Substitutions | Set preferences so you get what you want.
+s 15 g | is one carb choice | Use it when comparing products online. | CDC
+p Plan meals first | Then build the cart.
+t Try *one grocery delivery* this week. | Read labels in the app.
+> Send this to someone who hates grocery shopping.
+c Do you use grocery delivery?
+# groceryshopping, everydaylife
+
+@ life | Gym day snacks | Everyday life
+h Gym day snacks: *carbs plus protein* work for many people. | | box
+i Snack ideas | Banana and peanut butter; Greek yogurt and berries; Apple and cheese; Toast and eggs; Chocolate milk
+s 27 g | carbs in 1 medium banana | | FS | apple
+s 12 g | carbs in 1 cup of milk | | MICH | drink
+p Timing | Some people eat an hour before, some after.
+p Water | Bring a full bottle.
+p Ask your care team | Exercise can change how your body handles food and medicine.
+t Pack a *gym snack* for your next workout. | Carbs plus protein.
+> Send this to your gym buddy.
+c What do you eat around workouts?
+# gym, snackideas
+
+@ life | Stressful week | Everyday life
+h Stressful week? *Keep meals simple*, not perfect. | | bowl
+p Repeat meals | Same breakfast and lunch all week is fine.
+p Easy dinners | Eggs, rotisserie chicken, frozen vegetables.
+p Keep snacks ready | Nuts and fruit in reach.
+p Sleep | Late nights make snacking harder.
+p Breathe | Five slow breaths before eating.
+s 4 g | carbs in 1 ounce of walnuts | | FS
+t This week, *repeat one easy meal*. | Simple counts.
+> Send this to someone having a rough week.
+c What do you eat on stressful weeks?
+# stress, everydaylife
+
+@ life | Tired days | Everyday life
+h Exhausted? Make *the easiest good choice*. | | plate
+p Frozen meals with protein | Check the label for carbs and sodium.
+p Breakfast for dinner | Eggs and toast.
+p Bagged salad | Add rotisserie chicken.
+p Order with a plan | Pick one go-to order now.
+s 1 g | carbs in 2 large eggs | | US
+p Go to bed | Tired days make everything harder.
+t Pick your *tired-day meal* now. | Keep the ingredients stocked.
+> Send this to someone running on empty.
+c What is your tired-day meal?
+# tired, everydaylife
+
+@ life | Lunch with coworkers | Everyday life
+h Coworker lunch out? *A plan for any restaurant.* | | plate
+p Check the menu ahead | Pick before you sit down.
+p Protein and vegetables | A salad with chicken or a grilled plate.
+p One carb | Bread, rice or fries. Pick one.
+s 50 g | carbs in a medium order of fries | | FS
+p Water or unsweet tea | Skip the soda refills.
+p Enjoy the conversation | That's the point of the lunch.
+t Next coworker lunch, *check the menu ahead*. | Pick your order.
+> Send this to your lunch crew.
+c Where does your team go for lunch?
+# worklife, eatingout
+
+@ life | Slow cooker dinners | Everyday life
+h Put it in at 8 am, *dinner is ready* at 6 pm. | | bowl
+p Chicken and vegetables | Chicken thighs with carrots, onions and green beans.
+p Chili | Beans, meat and tomatoes.
+p Lentil soup | Lentils, carrots, celery and broth.
+s 37 g | carbs in 1 cup of cooked lentils | | FS | bowl
+p Serve with greens | A side salad completes the meal.
+p Freeze leftovers | In single portions.
+t Make *one slow cooker dinner* this week. | Freeze the leftovers.
+> Send this to your busy friend.
+c What do you make in your slow cooker?
+# slowcooker, mealprep
+
+@ life | Batch cook grains | Everyday life
+h Cook grains once, *portion for the week*. | | bowl
+s 45 g | carbs in 1 cup of white rice | | US | bowl
+s 39 g | carbs in 1 cup of quinoa | | US | bowl
+p Portion right away | Put ½ or 1 cup in each container.
+p Freeze extra | Rice and quinoa freeze well.
+p Mix in vegetables | Add frozen vegetables when reheating.
+p Label it | Write the portion on the lid.
+t Cook a *pot of grains* this weekend. | Portion it into containers.
+> Send this to your meal prep friend.
+c Rice or quinoa for meal prep?
+# mealprep, grains
+
+@ life | Lunch sides that fill | Everyday life
+h Lunch sides that *fill you up* with few carbs. | | bowl
+i Side ideas | Cucumber salad; Cherry tomatoes; Snap peas; Side salad; Roasted broccoli
+s 6 g | carbs in 1 cup of raw broccoli | | FS
+s 7 g | carbs in 1 cup of chopped tomatoes | | FS
+p Swap chips for these | Same crunch, more volume.
+s 14 g | carbs in 1 ounce of potato chips | | FS | box
+p Pack them first | Then add the rest of lunch.
+t Pack *one vegetable side* with lunch tomorrow. | Skip the chips.
+> Send this to your lunch buddy.
+c What side do you pack?
+# lunchideas, vegetables
+
+@ holidays | Easter basket | Holiday table
+h An Easter basket *for adults*: fill it smarter. | | box
+p Small chocolates | Pick a few favorites, not a pound.
+p Non-food fillers | Seeds for the garden, a book or socks.
+p Hard-boiled eggs | The original Easter food.
+s 1 g | carbs in 2 large eggs | | US
+p Dark chocolate | A few squares go further.
+l serving | Check candy labels | Bags often list several servings.
+t Fill this year's basket with *half non-food gifts*. | Seeds, books or games.
+> Send this to the Easter basket maker.
+c What goes in your Easter basket?
+# easter, holidayeating
+
+@ holidays | Mother's Day brunch out | Holiday table
+h Mother's Day brunch out: *order like this*. | | plate
+p Eggs first | An omelet or eggs Benedict.
+p One sweet thing | Share a waffle or pancakes.
+s 19 g | carbs in a plain 4-inch waffle | Restaurant waffles are bigger. | FS | bread
+p Fruit side | Instead of hash browns.
+p One mimosa, or none | Juice and sparkling wine add up.
+s 26 g | carbs in 1 cup of orange juice | | US | drink
+t This Mother's Day, *share the sweet dish*. | Order eggs for yourself.
+> Send this to your siblings planning Mother's Day.
+c Where are you taking Mom?
+# mothersday, brunch
+
+@ holidays | Father's Day grill | Holiday table
+h Father's Day at the grill: *protein first*. | | plate
+p Steak, chicken or fish | Grilled protein is the base.
+p Grilled vegetables | Peppers, zucchini, onions and corn.
+s 29 g | carbs in 1 cup of sweet corn | | FS
+s 21 g | carbs in a hamburger bun | | FS | bread
+p One starch | Corn, potato or a bun.
+p Dessert to share | Grilled peaches with ice cream.
+t This Father's Day, grill *a tray of vegetables*. | Next to the steak.
+> Send this to whoever runs the grill.
+c What does Dad grill?
+# fathersday, cookout
+
+@ holidays | Hanukkah latkes | Holiday table
+h One potato latke is about *10 g of carbs*. | | plate
+s 10 g | carbs in 1 potato pancake | | FS | plate
+p Count your latkes | Three latkes is about 30 g.
+p Applesauce | Unsweetened applesauce has less sugar than sweetened.
+p Sour cream | Adds very few carbs.
+p Brisket | The protein that balances the plate.
+s 0 g | carbs in 4 ounces of lean brisket | | MD
+t This Hanukkah, *decide your latke number* first. | Add brisket and salad.
+> Send this to your Hanukkah family.
+c Applesauce or sour cream?
+# hanukkah, holidayeating
+
+@ holidays | Christmas ham dinner | Holiday table
+h Christmas ham dinner: *the ham is the easy part*. | | plate
+s 0 g | carbs in 4 ounces of roasted ham | Before any glaze. | MD
+s 13 g | carbs in 1 dinner roll | | MD | bread
+s 9 g | carbs in 1 cup of collard greens | | MD
+p Glaze is sugar | Take slices with less glaze.
+p One starch | Rolls, potatoes or stuffing.
+p Greens fill the half | Collards, green beans or salad.
+t This Christmas, *fill half your plate* with greens. | Then ham and one starch.
+> Send this to whoever hosts Christmas dinner.
+c Ham or turkey for Christmas?
+# christmas, holidayeating
+
+@ holidays | Valentine's dinner out | Holiday table
+h Valentine's dinner: *share dessert, keep the romance*. | | plate
+p Share an appetizer | A salad or seafood starter.
+p Protein main | Steak, fish or chicken.
+p Skip the bread basket | Save room for dessert.
+p Share dessert | One dessert, two spoons.
+s 41 g | carbs in a slice of pie | Restaurant desserts are often bigger. | MD | box
+p One glass of wine | With food.
+t This Valentine's, *share one dessert*. | Two spoons.
+> Send this to your Valentine.
+c What is your Valentine's dinner plan?
+# valentinesday, eatingout
+
+@ holidays | Wedding reception | Party plan
+h Wedding reception: *cocktail hour, dinner, cake*. A plan. | | plate
+p Cocktail hour | Pick protein appetizers like shrimp or skewers.
+p Dinner | Protein and vegetables, one starch.
+p Cake | Enjoy a slice. It's a wedding.
+p Drinks | Water between drinks.
+s 4 g | carbs in 5 oz of white wine | | UMASS | drink
+p Dance | The best part.
+t At the next wedding, *dance after dinner*. | Enjoy the cake.
+> Send this to your wedding date.
+c What's your favorite part of a wedding?
+# wedding, partyplan
+
+@ eatingout | Seafood restaurant | Order smart
+h Seafood restaurant: *grilled fish* is the easy win. | | plate
+p Grilled or broiled | Fish, shrimp or scallops.
+p Fried seafood | Breading adds carbs.
+p Sides | Steamed vegetables or salad.
+s 50 g | carbs in a medium order of fries | | FS
+p Hush puppies and biscuits | Share them.
+p Cocktail sauce | Has some sugar. Use a little.
+t Next seafood dinner, order it *grilled*. | Vegetable side.
+> Send this to your seafood friend.
+c Grilled or fried?
+# seafood, eatingout
+
+@ eatingout | Mediterranean bowl | Order smart
+h Mediterranean bowl: *build it like this*. | | bowl
+p Base: half greens, half rice | Ask for both.
+s 45 g | carbs in 1 cup of rice | | US | bowl
+p Protein | Chicken, falafel or lamb.
+p Toppings | Cucumber, tomato, onion and olives.
+p Hummus | 3 g per tablespoon.
+s 3 g | carbs in 1 tablespoon of hummus | | FS
+t Next bowl, ask for *half greens, half rice*. | Load the vegetables.
+> Send this to your lunch bowl friend.
+c What goes in your bowl?
+# mediterraneanfood, eatingout
+
+@ eatingout | Burrito bowl | Order smart
+h Burrito bowl: *rice and beans* are the carb choices. | | bowl
+s 45 g | carbs in 1 cup of rice | | US | bowl
+s 41 g | carbs in 1 cup of black beans | | US | bowl
+p Pick one | Rice or beans, or half of each.
+p Extra fajita vegetables | Usually free.
+p Protein | Chicken, steak or sofritas.
+p Chips on the side | A bag of chips can be more than the bowl.
+t Next burrito bowl, *pick rice or beans*. | Extra vegetables.
+> Send this to your burrito bowl friend.
+c Rice or beans?
+# burritobowl, eatingout
+
+@ eatingout | Deli sandwich | Order smart
+h Deli sandwiches can carry *a lot of bread*. Order smart. | | bread
+s 13 g | carbs in 1 slice of bread | Deli slices are often thicker. | FS | bread
+p Thin-sliced bread | Ask if they have it.
+p Half sandwich and soup | A classic combo.
+s 1 cup | of soup is about one carb choice | | CDC | bowl
+p Extra vegetables | Lettuce, tomato, peppers.
+p Pickle, not chips | A pickle adds crunch with almost no carbs.
+t Next deli order, get *a half sandwich and soup*. | Pickle on the side.
+> Send this to your deli lunch friend.
+c What's your deli order?
+# deli, eatingout
+
+@ eatingout | Breakfast drive-thru | Order smart
+h Drive-thru breakfast: *pick an English muffin sandwich*. | | bread
+s 30 g | carbs in an egg, cheese and bacon English muffin sandwich | | FS | bread
+s 57 g | carbs in a toasted bagel | | FS | bread
+p English muffin over biscuits | Usually fewer carbs.
+p Skip the hash brown | Or share it.
+p Coffee black or with milk | Skip flavored creamers.
+p Water bottle | In the car.
+t Next drive-thru breakfast, pick *an English muffin sandwich*. | Skip the hash brown.
+> Send this to your commuter friend.
+c What's your drive-thru breakfast?
+# fastfood, breakfastideas
+
+@ eatingout | Salad bar | Order smart
+h The salad bar has *hidden carbs* at the end of the line. | | bowl
+p Greens and vegetables | Load up.
+p Protein | Chicken, eggs, beans or tofu.
+p Watch the extras | Croutons, candied nuts and dried fruit.
+s 18 g | carbs in ¼ cup of chocolate-covered peanuts | Candied toppings add up the same way. | FS
+p Pasta and potato salads | Count them as your starch.
+p Dressing on the side | Some dressings are sweet.
+t Next salad bar, *skip the candied toppings*. | Add protein.
+> Send this to your salad bar friend.
+c What's on your salad?
+# saladbar, eatingout
+
+@ eatingout | Soup and half sandwich | Order smart
+h Soup and half a sandwich is *a built-in portion*. | | bowl
+s 1 cup | of soup is about one carb choice | | CDC | bowl
+s 13 g | carbs in 1 slice of bread | | FS | bread
+p Broth soups | Usually lighter than cream soups.
+p Bean soups | More carbs and lots of fiber.
+p Skip the bread bowl | A bread bowl is a lot of bread.
+p Side salad | Instead of chips.
+t Next lunch out, order *soup and half a sandwich*. | Side salad.
+> Send this to your lunch friend.
+c Soup and sandwich or full sandwich?
+# soup, eatingout
+
+@ drinks | Smoothie shop sizes | What's in your cup
+h Smoothie shop cups are *16 to 24 ounces*. Here is the math. | | berries
+s 33.5 g | carbs in 1 cup of fruit smoothie | | FS
+p Do the math | A 24-ounce cup is three cups.
+p Order the smallest | Or split one.
+p Add protein | Yogurt or protein powder.
+p Skip added sugar | Ask if they add juice or sweetener.
+s 27 g | carbs in 1 banana | | FS | apple
+t Next smoothie, *order the smallest size*. | Add protein.
+> Send this to your smoothie friend.
+c Do you order smoothies?
+# smoothies, drinks
+
+@ drinks | Diet soda | What's in your cup
+h Diet soda is usually *0 g of carbs*. Check the can. | | drink
+l carbs | Check Total Carbohydrate | Most diet sodas list 0 g.
+s 39 g | carbs in a 12-ounce regular cola | | US | drink
+p A step down | Diet soda can help someone moving off regular soda.
+p Water is still the base | Diet soda is one option, not the only drink.
+p Taste changes | Many people get used to less sweet over time.
+p Sparkling water | Another fizzy option.
+t Read *the label on your soda* today. | Regular or diet?
+> Send this to your soda friend.
+c Regular, diet or sparkling water?
+# drinks, soda
+
+@ drinks | Iced coffee drinks | What's in your cup
+h A big iced coffee drink can be *mostly milk and syrup*. | | cup
+s 12 g | carbs in 1 cup of milk | | MICH | drink
+p Large cups hold more milk | Two cups or more.
+p Syrup pumps | Each pump adds sugar.
+p Cold brew | Black or with a splash of milk.
+p Order small | Half the milk and syrup.
+p Ask for fewer pumps | One instead of four.
+t Next iced coffee, ask for *one pump* instead of four. | Or try cold brew.
+> Send this to your iced coffee friend.
+c What's your iced coffee order?
+# coffee, drinks
+
+@ drinks | Mocktails | What's in your cup
+h Mocktails can be *as sweet as cocktails*. Order smart. | | drink
+p Juice-based mocktails | Often lots of juice and syrup.
+s 26 g | carbs in 1 cup of orange juice | | US | drink
+p Soda water base | With lime, mint or cucumber.
+p Ask for less syrup | Bartenders can adjust.
+p Herbs | Basil, mint and rosemary add flavor.
+p Bitters | A few dashes in soda water.
+t Next night out, order *soda water with lime and mint*. | Ask for no syrup.
+> Send this to your non-drinking friend.
+c What's your favorite mocktail?
+# mocktails, drinks
+
+@ drinks | Energy drinks | What's in your cup
+h Energy drinks: *read the label* before you sip. | | drink
+l carbs | Total Carbohydrate | Many regular energy drinks are very sweet.
+l serving | Servings per can | Big cans can be two servings.
+p Sugar-free versions | Check the label.
+p Caffeine | Large amounts can affect sleep.
+s 39 g | carbs in a 12-ounce regular cola | Compare your energy drink to this. | US | drink
+p Water and sleep | The original energy boosters.
+t Read *one energy drink label* this week. | Carbs per can.
+> Send this to your energy drink friend.
+c Do you drink energy drinks?
+# energydrinks, drinks
+
+@ drinks | Kombucha | What's in your cup
+h Kombucha can have *more sugar* than you think. | | drink
+l carbs | Check carbs per bottle | Varies a lot by brand.
+l added | Check added sugars | Some add juice or sugar after brewing.
+l serving | Servings per bottle | Some bottles are two servings.
+p Compare brands | Some are much lower.
+p Mix with sparkling water | Half and half.
+s 39 g | carbs in a 12-ounce cola | Some kombuchas are far lower, some not. | US | drink
+t Compare *two kombucha labels* next shop. | Carbs per bottle.
+> Send this to your kombucha friend.
+c Do you drink kombucha?
+# kombucha, drinks
+
+@ drinks | Plant milk in coffee | What's in your cup
+h Oat milk in your latte? *Check the carton* first. | | cup
+s 12 g | carbs in 1 cup of cow's milk | Plant milks can be more or less. | MICH | drink
+l carbs | Total Carbohydrate | Oat milks are often higher than almond.
+l added | Added sugars | Barista blends may add sugar.
+p Unsweetened versions | Usually lower.
+p Small size | Less milk overall.
+p Splash, not a cup | A splash in drip coffee is a small amount.
+t Check *your plant milk carton* tonight. | Carbs per cup.
+> Send this to your latte friend.
+c Which milk goes in your coffee?
+# coffee, plantmilk
+
+@ sweets | Apple pie at home | Sweet plan
+h A slice of apple pie is *about 40 g*. Enjoy it smart. | | box
+s 40 g | carbs in 1/6 of an 8-inch apple pie | | MD | box
+p Cut smaller slices | Eighths instead of sixths.
+p Leave some crust | Crust holds a lot of the carbs.
+p Less sugar in the filling | Apples are already sweet.
+p Add cinnamon | More cinnamon, less sugar.
+p Serve with a protein | A slice of cheddar is a classic pairing.
+t Next time you bake pie, *cut it into eighths*. | Add cinnamon.
+> Send this to your pie baker.
+c Apple pie with cheese or ice cream?
+# pie, dessert
+
+@ sweets | Chocolate-covered nuts | Sweet plan
+h Chocolate-covered peanuts have about *4 times* the carbs of plain. | | bowl
+s 18 g | carbs in ¼ cup of chocolate-covered peanuts | | FS
+s 4.6 g | carbs in 1 ounce of plain peanuts | | FS
+p Mix your own | Plain nuts with a few chocolate chips.
+p Pre-portion | Small bags.
+p Dark chocolate | Usually less sugar.
+p Savor | Eat slowly.
+t Make your own *nut and chocolate mix* this week. | Mostly nuts.
+> Send this to your trail mix friend.
+c Chocolate-covered nuts or plain?
+# chocolate, nuts
+
+@ sweets | Banana nice cream | Sweet plan
+h Frozen banana blended becomes *soft-serve style dessert*. | | apple
+s 27 g | carbs in 1 medium banana | | FS | apple
+p How to make it | Freeze banana slices, then blend until creamy.
+p One banana makes two servings | About 14 g each.
+p Add cocoa | Unsweetened cocoa adds chocolate flavor.
+p Add peanut butter | A spoon adds protein.
+p Top with nuts | For crunch.
+t Make *banana nice cream* this week. | Split it into two bowls.
+> Send this to your dessert friend.
+c Have you tried banana nice cream?
+# dessert, banana
+
+@ sweets | Sweet cravings after meals | Sweet plan
+h Craving sweets *right after dinner*? Try these. | | cup
+p Brush your teeth | It signals the meal is done.
+p Herbal tea | Cinnamon or peppermint tea.
+p A small sweet | Two squares of dark chocolate.
+p Fruit | A clementine or berries.
+s 11 g | carbs in 8 strawberries | | FDAF | berries
+p Walk | A short walk changes the moment.
+t Tonight, try *peppermint tea* after dinner. | See if the craving fades.
+> Send this to your after-dinner sweet tooth friend.
+c Do you crave sweets after dinner?
+# sweettooth, mindfuleating
+
+@ sweets | Mini desserts | Sweet plan
+h Mini desserts give you *the taste with a smaller portion*. | | box
+p Mini muffin tins | Bake small portions.
+p Small bowls | Ice cream in a small bowl.
+p Shot glass desserts | Layered yogurt and fruit.
+p Bite-size chocolate | One or two pieces.
+s 21 g | carbs in ⅔ cup of vanilla ice cream | A small bowl holds about this. | FS | cup
+p Share platters | Small pieces for everyone.
+t Bake your next dessert in *mini muffin tins*. | Freeze half.
+> Send this to your baking friend.
+c Do you like mini desserts?
+# dessert, baking
+
+@ sweets | Valentine's chocolate box | Sweet plan
+h The Valentine's chocolate box: *read the label first*. | | box
+l serving | Check the serving | Often 2 or 3 pieces.
+l carbs | Total Carbohydrate | Per serving.
+p Pick your favorites | Look at the guide in the lid.
+p Share the box | Pass it around.
+p Freeze some | Chocolate freezes well.
+s 15 g | is one carb choice | A few pieces often land near one choice. | CDC
+t Pick *your two favorite pieces* from the box. | Share the rest.
+> Send this to your Valentine.
+c Which chocolate do you pick first?
+# valentinesday, chocolate
+
+@ sweets | Lighter sweet potato casserole | Sweet plan
+h Sweet potato casserole: *same dish, lighter topping*. | | plate
+s 37 g | carbs in ½ cup of sweet potato casserole | | MD | plate
+s 24 g | carbs in 1 medium baked sweet potato | | US | plate
+p Skip the marshmallows | Use chopped pecans instead.
+p Less sugar | Sweet potatoes are already sweet.
+p Spices | Cinnamon, nutmeg and orange zest.
+p Smaller scoop | Half a cup is a side.
+t Make your casserole with *pecans instead of marshmallows*. | Less sugar.
+> Send this to whoever makes the casserole.
+c Marshmallows or pecans?
+# holidaybaking, sweetpotato
+
+@ breakfast | Cottage cheese bowls | Breakfast ideas
+h Cottage cheese bowls: *high protein*, many flavors. | | bowl
+p Sweet | Cottage cheese with berries and cinnamon.
+p Savory | Cottage cheese with tomatoes, cucumber and pepper.
+p Fruit | Peaches or pineapple chunks.
+s 14 g | carbs in 1 medium peach | | US
+s 11 g | carbs in 8 strawberries | | FDAF | berries
+p Crunch | Nuts or seeds on top.
+t Try *a cottage cheese bowl* this week. | Sweet or savory.
+> Send this to your protein breakfast friend.
+c Sweet or savory cottage cheese?
+# breakfastideas, protein
+
+@ breakfast | Avocado toast | Breakfast ideas
+h Avocado toast: *one slice* with good toppings is a full breakfast. | | bread
+s 13 g | carbs in 1 slice of whole wheat bread | | FS | bread
+p Avocado | Mostly fat and fiber, very few carbs.
+p Add an egg | Fried, poached or scrambled.
+p Add tomatoes | And salt and pepper.
+p Chili flakes | For a kick.
+s 1 g | carbs in 2 large eggs | | US
+t Make *avocado toast with an egg* this week. | One slice.
+> Send this to your brunch friend.
+c How do you top your avocado toast?
+# breakfastideas, avocadotoast
+
+@ breakfast | Whole grain waffles | Breakfast ideas
+h A whole grain waffle has *about 13 g*. Top it well. | | bread
+s 13 g | carbs in 1 whole grain 4-inch waffle | | FS | bread
+s 19 g | carbs in 1 plain 4-inch waffle | | FS | bread
+p Top with yogurt | And berries.
+p Peanut butter | A thin layer adds protein.
+p Skip the syrup flood | Measure one tablespoon.
+s 13 g | carbs in 1 tablespoon of maple syrup | | FS
+t Try *a whole grain waffle* with yogurt and berries. | Measure the syrup.
+> Send this to your waffle friend.
+c How do you top your waffles?
+# breakfastideas, waffles
+
+@ breakfast | Breakfast burrito | Breakfast ideas
+h A big breakfast burrito starts with *a three-choice tortilla*. | | bread
+s ⅓ | of a 10-inch flour tortilla is one carb choice | | CDC | bread
+p Smaller tortilla | Use a 6-inch tortilla instead.
+s 1 | small 6-inch tortilla is one carb choice | | CDC | bread
+p Fill with eggs | Plus peppers, onions and cheese.
+p Beans | A spoon for fiber.
+p Bowl option | All the fillings, no tortilla.
+t Make a *breakfast burrito* with a 6-inch tortilla. | Load the eggs.
+> Send this to your burrito friend.
+c Burrito or bowl for breakfast?
+# breakfastideas, burrito
+
+@ breakfast | French toast | Breakfast ideas
+h French toast: *two slices*, protein on the side. | | bread
+s 13 g | carbs in 1 slice of bread | | FS | bread
+p Whole grain bread | More fiber.
+p Egg-rich batter | More egg, less sugar.
+p Top with berries | Instead of syrup.
+s 12 g | carbs in 1 cup of strawberries | | FS | berries
+p Side of eggs or yogurt | For protein.
+t Make *French toast with berries* this weekend. | Skip the syrup flood.
+> Send this to your weekend breakfast crew.
+c Syrup or berries on French toast?
+# breakfastideas, frenchtoast
+
+@ breakfast | Smoothie bowl | Breakfast ideas
+h Smoothie bowls can be *dessert-size*. Build a better one. | | bowl
+p Base | Frozen berries and plain yogurt.
+p Thick, not runny | Less liquid means you eat it slowly.
+p Toppings | Nuts and seeds, not granola piles.
+s 40 g | carbs in ½ cup of granola | | FS | bowl
+s 15 g | carbs in 1 cup of raspberries | | FS | berries
+p Small bowl | Not a mixing bowl.
+t Make a *smoothie bowl* with berries and yogurt. | Top with nuts.
+> Send this to your smoothie bowl friend.
+c Do you make smoothie bowls?
+# breakfastideas, smoothiebowl
+
+@ breakfast | Peanut butter toast | Breakfast ideas
+h Peanut butter toast: *protein, fat and carbs* in one slice. | | bread
+s 13 g | carbs in 1 slice of whole wheat bread | | FS | bread
+s 4.6 g | carbs in 1 ounce of peanuts | Peanut butter is ground peanuts. | FS
+p Natural peanut butter | Check the label for added sugar.
+p Add banana slices | Half a banana.
+p Add chia seeds | For fiber.
+p Pair with milk | Or coffee.
+t Make *peanut butter toast* tomorrow. | Add half a banana.
+> Send this to your peanut butter friend.
+c Crunchy or smooth?
+# breakfastideas, peanutbutter

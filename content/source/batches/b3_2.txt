@@ -1,0 +1,860 @@
+// Batch 3, part 2.
+
+@ culture | Greek gyro plate | Your food, your culture
+h Gyro in a pita or *on a plate*? Here is the difference. | | plate
+s 33 g | carbs in 1 white pita | | FS | bread
+p Gyro plate | Meat over salad with tzatziki and a small pita on the side.
+p Greek salad | Tomatoes, cucumber, olives and feta.
+p Tzatziki | Yogurt sauce with very few carbs.
+p Lemon potatoes | Count them as your starch.
+s 37 g | carbs in 1 medium potato | | US | plate
+t Next Greek meal, order *the gyro plate*. | Half the pita.
+> Send this to your gyro friend.
+c Gyro wrap or plate?
+# greekfood, culturalfood
+
+@ culture | Jollof rice | Your food, your culture
+h Jollof rice at the party: *one scoop, lots of protein*. | | bowl
+s 45 g | carbs in 1 cup of cooked rice | | US | bowl
+p One cup is three carb choices | A big party scoop can be two cups.
+p Protein first | Grilled chicken, fish or suya.
+p Add vegetables | Salad or sautéed greens.
+p Plantains count too | Fried plantains sit with the starches.
+p Share the sides | Moi moi and beans bring fiber.
+t At the next party, take *one cup* of jollof. | Fill the plate with protein and salad.
+> Send this to your party crew.
+c Who makes the best jollof?
+# africanfood, culturalfood
+
+@ culture | Gumbo and jambalaya | Your food, your culture
+h Gumbo and jambalaya: *the rice is the carb*. | | bowl
+s 45 g | carbs in 1 cup of white rice | | US | bowl
+p Gumbo | Ask for less rice in your bowl.
+p Jambalaya | Rice is cooked in, so the portion is the tool.
+p Okra and peppers | Non-starchy vegetables in the pot.
+p Shrimp and sausage | The protein.
+p Cornbread on the side | About 29 g a piece.
+s 29 g | carbs in 1 piece of cornbread | | MD | bread
+t Next gumbo night, *ask for half the rice*. | More gumbo.
+> Send this to your Louisiana family.
+c Gumbo or jambalaya?
+# cajunfood, culturalfood
+
+@ culture | Persian rice | Your food, your culture
+h Persian rice and tahdig: *the crispy part is still rice*. | | bowl
+s 45 g | carbs in 1 cup of white rice | | US | bowl
+p Kebabs | Grilled meat is protein-first.
+p Salad Shirazi | Cucumber, tomato and onion.
+p Yogurt | Mast-o-khiar is a cool side.
+p Rice portion | One cup, then fill with kebab and salad.
+p Herbs | Sabzi khordan adds fresh herbs.
+t Next Persian meal, take *one cup of rice*. | Add salad Shirazi.
+> Send this to your Persian food friend.
+c Tahdig or kebab?
+# persianfood, culturalfood
+
+@ culture | Hot pot | Your food, your culture
+h Hot pot is *mostly vegetables and protein*. The noodles are optional. | | bowl
+p Load the vegetables | Napa cabbage, mushrooms and spinach.
+p Protein | Thin meat, tofu and seafood.
+s 2.3 g | carbs in 1 cup of mushrooms | | FS
+p Noodles and dumplings | Add a small amount at the end.
+s 44 g | carbs in 1 cup of rice noodles | | FS | bowl
+p Sauces | Sesame and sweet sauces add some sugar.
+t Next hot pot, *start with vegetables*. | Noodles at the end.
+> Send this to your hot pot crew.
+c What goes in your hot pot?
+# hotpot, culturalfood
+
+@ culture | Tex-Mex nachos | Your food, your culture
+h Nachos are *chips first*. Here is the math. | | plate
+s 19 g | carbs in 1 ounce of tortilla chips | | FS | box
+p A plate of nachos | Can hold several ounces of chips.
+p Fajita plate | Meat and vegetables with tortillas you count.
+p Queso | Mostly cheese. Watch the chip count.
+p Guacamole | Great with vegetables too.
+p Share the nachos | One plate for the table.
+t Next Tex-Mex night, *share the nachos*. | Order fajitas.
+> Send this to your Tex-Mex crew.
+c Nachos or fajitas?
+# texmex, culturalfood
+
+@ culture | Hawaiian plate lunch | Your food, your culture
+h A plate lunch has *two scoops of rice*. That's about 90 g. | | plate
+s 45 g | carbs in 1 cup of white rice | Two scoops are often two cups. | US | bowl
+p Mac salad | Pasta in mayo counts as a starch too.
+p Ask for one scoop | Or swap one for salad.
+p Protein | Kalua pork, chicken or fish.
+p Poke | Fish with less rice, more greens.
+p Share | Split a plate.
+t Next plate lunch, *ask for one scoop* of rice. | Salad instead of mac.
+> Send this to your plate lunch friend.
+c What's your plate lunch order?
+# hawaiianfood, culturalfood
+
+@ budget | Cabbage, the cheap vegetable | On a budget
+h Cabbage is *one of the cheapest vegetables* you can buy. | | plate
+p Lasts for weeks | In the fridge.
+p Many uses | Slaw, stir-fry, soup and tacos.
+s 5 g | carbs in 1 cup of raw non-starchy vegetables | | UCSF | plate
+p Roasted cabbage | Wedges with oil and salt.
+p Slaw without much sugar | Vinegar and a little oil.
+p Fills the plate | Big volume for little cost.
+t Buy *one head of cabbage* this week. | Use it three ways.
+> Send this to your budget cooking friend.
+c How do you cook cabbage?
+# budgetmeals, cabbage
+
+@ budget | Canned fish | On a budget
+h Canned fish: *cheap protein* with zero carbs. | | box
+p Tuna | Salads, sandwiches and casseroles.
+p Salmon | Patties or on salads.
+p Sardines | On crackers or toast.
+s 2 g | carbs in 1 saltine cracker | Count your crackers. | FS | box
+p Packed in water | Lighter than oil.
+p Shelf stable | Lasts for months.
+t Buy *two cans of fish* this week. | Try one new recipe.
+> Send this to your budget friend.
+c Tuna, salmon or sardines?
+# budgetmeals, seafood
+
+@ budget | Whole chicken | On a budget
+h A whole chicken is *three meals* on a budget. | | plate
+p Meal 1 | Roast chicken with vegetables.
+p Meal 2 | Chicken salad or tacos.
+p Meal 3 | Soup from the bones.
+s 1 cup | of soup is about one carb choice | Depends on what you add. | CDC | bowl
+p Rotisserie | Often cheaper than raw chicken.
+p Freeze portions | For later.
+t Buy *a whole chicken* and make three meals. | Start with a roast.
+> Send this to your meal prep friend.
+c Roast or rotisserie?
+# budgetmeals, chicken
+
+@ budget | Frozen berries in bulk | On a budget
+h Frozen berries cost less and *keep for months*. | | berries
+s 15 g | carbs in 1 cup of raspberries | With 8 g of fiber. | FS | berries
+s 21 g | carbs in 1 cup of blueberries | | FS | berries
+p In yogurt | Thaw overnight.
+p In oatmeal | Stir into hot oats.
+p In smoothies | No ice needed.
+p Big bags | Cost less per cup.
+t Buy *a big bag of frozen berries*. | Use them all week.
+> Send this to your budget friend.
+c Which frozen berry do you buy?
+# budgetmeals, berries
+
+@ budget | Peanut butter on a budget | On a budget
+h Peanut butter is *cheap protein* that lasts for months. | | box
+s 4.6 g | carbs in 1 ounce of peanuts | | FS
+p On toast | One slice with peanut butter.
+p With apples | A classic snack.
+p In oatmeal | A spoon stirs in nicely.
+l added | Check added sugars | Natural styles usually have none.
+p Big jars cost less | Per ounce.
+t Check *your peanut butter label* for added sugar. | Then compare brands.
+> Send this to your peanut butter friend.
+c Crunchy or smooth?
+# budgetmeals, peanutbutter
+
+@ budget | Weekly meal plan | On a budget
+h A weekly meal plan *saves money and guessing*. | | label
+p Plan 5 dinners | Leave room for leftovers.
+p Shop the plan | Buy only what's on the list.
+p Use overlap | Same vegetables in two meals.
+p Cook once, eat twice | Bigger batches.
+s 41 g | carbs in 1 cup of black beans | Beans stretch meals. | US | bowl
+p Keep it on the fridge | Everyone knows what's for dinner.
+t Write *five dinners* for next week. | Shop from the list.
+> Send this to your budget friend.
+c Do you plan meals?
+# budgetmeals, mealplanning
+
+@ budget | Carrots and potatoes in bulk | On a budget
+h Bulk carrots and potatoes: *cheap*, and how they count. | | plate
+s 12 g | carbs in 1 cup of chopped carrots | | FS
+s 37 g | carbs in 1 medium potato | | US | plate
+p Carrots are snacks | Raw sticks with hummus.
+p Potatoes are your starch | Medium size.
+p Roast together | One tray, one dinner.
+p Store cool and dark | They last longer.
+t Roast *carrots and potatoes* together this week. | One potato per person.
+> Send this to your budget friend.
+c How do you cook carrots?
+# budgetmeals, vegetables
+
+@ family | Picky eaters | Family table
+h Picky eaters at the table? *Keep offering, no pressure.* | | plate
+p Offer a new food often | Kids may need many tries.
+p One familiar food | On every plate.
+p Let them serve | Kids eat more of what they serve themselves.
+p Dips help | Hummus or yogurt dips for vegetables.
+s 3 g | carbs in 1 tablespoon of hummus | | FS
+p No bribing with dessert | It makes dessert the prize.
+t Offer *one new vegetable* with a dip this week. | No pressure.
+> Send this to a parent of a picky eater.
+c What does your picky eater like?
+# pickyeaters, familymeals
+
+@ family | Kids' birthday party | Family table
+h Kids' birthday party: *plan for the cake*. | | box
+p Eat a meal first | Don't arrive hungry.
+p Pizza and cake | Pick one slice of each.
+s 26 g | carbs in a regular crust cheese slice | | FS | plate
+p Bring a fruit tray | For everyone.
+p Juice boxes | Water bottles instead.
+p Enjoy the party | It's a celebration.
+t At the next party, have *a slice of each*. | Pizza and cake, then play.
+> Send this to the party parent.
+c Pizza or cake?
+# birthday, familymeals
+
+@ family | Game night snacks | Family table
+h Family game night snacks: *a board, not a bag*. | | bowl
+p Snack board | Cheese, vegetables, fruit and nuts.
+p Popcorn | Three cups is one carb choice.
+s 3 cups | of popcorn is one carb choice | | CDC | bowl
+p Small bowls | One for each person.
+p Water pitcher | On the table.
+p Keep it fun | Food is part of the fun.
+t Make a *snack board* for game night. | Small bowls for everyone.
+> Send this to your game night crew.
+c What game does your family play?
+# gamenight, familymeals
+
+@ family | Kids and water | Family table
+h Kids drinking more water: *five ideas that work*. | | drink
+p Fun bottles | Let them pick.
+p Fruit in water | Strawberries or oranges.
+p Water at meals | Same for everyone.
+p Ice cubes with fruit | Freeze berries in ice cubes.
+s 29 g | carbs in 1 cup of apple juice | | FS | drink
+p You drink it too | Kids copy.
+t Freeze *berry ice cubes* this week. | Add to water.
+> Send this to a parent.
+c How do you get kids to drink water?
+# kids, water
+
+@ family | Family breakfast rush | Family table
+h Breakfast rush with kids: *set it up the night before*. | | bowl
+p Overnight oats | In jars.
+p Egg muffins | Reheat in seconds.
+p Yogurt and fruit | Ready to grab.
+s 28 g | carbs in 1 cup of cooked oatmeal | | US | bowl
+p Set the table | The night before.
+p Same breakfast all week | Fewer decisions.
+t Set up *tomorrow's breakfast* tonight. | Jars of oats.
+> Send this to a busy parent.
+c What's your family breakfast?
+# familymeals, breakfastideas
+
+@ family | Dinner at different times | Family table
+h Everyone eats dinner at *different times*? Here's a plan. | | plate
+p Cook once | Keep portions in the fridge.
+p Plate method boxes | Vegetables, protein and a carb in each.
+p Eat together when you can | Even twice a week.
+p Label the boxes | Names and dates.
+s 45 g | carbs in 1 cup of rice | Portion it into each box. | US | bowl
+p Breakfast together | If dinner can't work.
+t Make *plate-method boxes* for the week. | Label them.
+> Send this to your busy household.
+c Does your family eat together?
+# familymeals, mealprep
+
+@ family | Hosting family for the holidays | Family table
+h Hosting family for the holidays: *make the plate easy for everyone*. | | plate
+p Vegetable sides first | Two or three.
+p Protein center | Turkey, ham or roast.
+p Starches on the side | So people choose.
+p Water on the table | Pitchers.
+s 13 g | carbs in 1 dinner roll | | MD | bread
+p One dessert table | Small slices.
+t Plan *two vegetable sides* for your next family gathering. | Then the rest.
+> Send this to your holiday host.
+c Are you hosting this year?
+# holidayhosting, familymeals
+
+@ travel | Beach day | On the go
+h Beach day food: *pack a cooler*, skip the snack shack. | | box
+p Sandwiches | One slice of bread, open-face or wraps.
+p Fruit | Watermelon and grapes.
+s 11 g | carbs in 1 cup of watermelon | | US
+p Water | Lots of it.
+p Snacks | Nuts, cheese and vegetables.
+p Shade | Keep food cool.
+t Pack a *beach cooler* for your next trip. | Watermelon and water.
+> Send this to your beach crew.
+c What's in your beach cooler?
+# beach, travel
+
+@ travel | Ski day | On the go
+h Ski day food: *lodge food is pricey and starchy*. | | box
+p Pack snacks | Nuts and cheese in your pocket.
+s 5.6 g | carbs in 1 ounce of almonds | | FS
+p Lodge lunch | Chili or soup.
+s 1 cup | of stew is about one carb choice | | CDC | bowl
+p Hot chocolate | A sweet drink. Count it.
+p Water | You need it in cold weather too.
+t Pack *two snacks* for your next ski day. | Nuts and cheese.
+> Send this to your ski crew.
+c What do you eat at the lodge?
+# ski, travel
+
+@ travel | Trip abroad | On the go
+h Traveling abroad? *Plan your food basics*. | | box
+p Learn the staples | Rice, bread or noodles in your destination.
+p Pack snacks | For the flight and first day.
+p Ask your care team | About medicine and time zones.
+p Try local foods | Portion and pair.
+s 45 g | carbs in 1 cup of rice | Rice dishes are common in many places. | US | bowl
+p Walk everywhere | Travel often means more steps.
+t Before your next trip, *ask your care team* about time zones. | And pack snacks.
+> Send this to your travel buddy.
+c Where are you traveling next?
+# travel, international
+
+@ travel | Train travel | On the go
+h Long train ride: *pack like a picnic*. | | box
+p Sandwich or wrap | One slice or a small tortilla.
+p Vegetables | Carrots and cucumbers.
+p Fruit | Apples travel well.
+s 19 g | carbs in 1 medium apple | | FS | apple
+p Water | Bring a full bottle.
+p Walk the train | Stretch your legs.
+t Pack *a picnic* for your next train trip. | Fruit and vegetables.
+> Send this to your train-loving friend.
+c Do you travel by train?
+# train, travel
+
+@ travel | Food tour | On the go
+h A food tour has *eight stops*. Enjoy every one. | | plate
+p Take small bites | Share with your group.
+p Water between stops | Stay hydrated.
+p Walk between stops | Most tours walk.
+p Pick favorites | Finish the ones you love.
+s 15 g | is one carb choice | Small bites at every stop add up. | CDC
+p Skip seconds | You'll eat at every stop.
+t On your next food tour, *share bites* with your group. | Finish your favorites.
+> Send this to your foodie friend.
+c Have you done a food tour?
+# foodtour, travel
+
+@ travel | Time zones and meals | On the go
+h Crossing time zones? *Plan meals and medicine* ahead. | | box
+p Ask your care team | About medicine timing.
+p Pack snacks | For the in-between hours.
+p Eat on local time | When you can.
+p Water | Flights dry you out.
+s 4 g | carbs in 1 ounce of walnuts | | FS
+p Keep a log | Note meals and times.
+t Before your next long trip, *ask your care team* about timing. | Write it down.
+> Send this to your frequent flyer friend.
+c Do time zones mess with your meals?
+# travel, timezones
+
+@ travel | Rental with a kitchen | On the go
+h A rental with a kitchen: *cook breakfast, eat out at dinner*. | | box
+p Grocery stop first | Eggs, yogurt, fruit and vegetables.
+p Breakfast in | Eggs and fruit.
+s 1 g | carbs in 2 large eggs | | US
+p Pack lunches | For day trips.
+p Dinner out | Enjoy local food.
+p Snacks stocked | Nuts and cheese.
+t On your next trip, *cook breakfast* in the rental. | Eat out at dinner.
+> Send this to your travel buddy.
+c Do you cook on vacation?
+# travel, vacation
+
+@ caregivers | Carb list on the fridge | For caregivers
+h Post *a carb list* on the fridge for everyone. | | label
+s 15 g | is one carb choice | | CDC
+i Common foods | 1 slice bread, about 13 g; 1 cup rice, about 45 g; 1 medium apple, about 19 g; 1 cup milk, about 12 g; 1 medium potato, about 37 g
+p Their favorite foods | Add the foods they eat most.
+p Big print | Easy to read.
+p Update it | As you learn more.
+s 13 g | carbs in 1 slice of bread | | FS | bread
+t Make *a fridge carb list* this week. | Add their favorites.
+> Send this to someone caring for a parent.
+c Do you have a carb list on your fridge?
+# caregiver, carbcounting
+
+@ caregivers | Holiday hosting for a parent | For caregivers
+h Hosting a parent with diabetes for the holidays? *Small changes help.* | | plate
+p Vegetable sides | Two or more.
+p Starches on the side | So they choose.
+p Water on the table | For everyone.
+p Dessert slices | Small.
+s 41 g | carbs in a slice of pumpkin pie | | MD | box
+p Don't single them out | Same food, same table.
+t Plan *two vegetable sides* when you host. | Everyone benefits.
+> Send this to your holiday host.
+c Hosting a parent this year?
+# caregiver, holidayhosting
+
+@ caregivers | Meal train for a friend | For caregivers
+h Starting a meal train for someone with diabetes? *Share these tips.* | | bowl
+p Plate method meals | Vegetables, protein and a carb.
+p Label carbs | A note with the main carb foods.
+p Skip the dessert | Or send a small one.
+p Freezer-friendly | Single portions.
+s 37 g | carbs in 1 cup of lentils | Lentil soup freezes well. | FS | bowl
+p Ask about favorites | And foods they don't eat.
+t Share *these tips* with your meal train group. | Plate method meals.
+> Send this to your meal train organizer.
+c Have you joined a meal train?
+# caregiver, mealtrain
+
+@ caregivers | Reading labels for someone else | For caregivers
+h Reading labels for someone else? *Learn these four lines.* | | label
+l serving | Serving size | Compare to what they eat.
+l carbs | Total Carbohydrate | The main number.
+l fiber | Dietary Fiber | More is usually better.
+l added | Added Sugars | Sugar added during processing.
+s 15 g | is one carb choice | | CDC
+p Ask their plan | Their care team may give carb targets.
+t Read *one label* for the person you care for today. | Four lines.
+> Send this to a caregiver.
+c Do you read labels for someone?
+# caregiver, nutritionlabel
+
+@ caregivers | Caring for kids and a parent | For caregivers
+h Caring for kids *and* a parent? Cook one meal for all. | | plate
+p One meal, everyone | Plate method works for all ages.
+p Soft options | Mash or chop for your parent.
+p Kids help | Washing vegetables.
+p Batch cook | Two dinners at once.
+s 45 g | carbs in 1 cup of rice | Portion it for each plate. | US | bowl
+p Ask for help | Siblings or friends.
+t Cook *one meal for everyone* tonight. | Plate method.
+> Send this to someone in the sandwich generation.
+c Are you caring for kids and a parent?
+# caregiver, familymeals
+
+@ caregivers | Shopping with two profiles | For caregivers
+h Shopping for yourself and a parent? *Two lists help.* | | box
+p Separate lists | Their foods and yours.
+p Read their labels | With their targets in mind.
+p Shared foods | Vegetables and protein for both.
+s 15 g | is one carb choice | | CDC
+p Two profiles in Sopiva | One for you and one for someone you shop for.
+p Ask their care team | For their carb targets.
+t Make *two shopping lists* this week. | Theirs and yours.
+> Send this to a caregiver who shops.
+c Do you shop for someone else?
+# caregiver, groceryshopping
+
+@ caregivers | The caregiver's own snacks | For caregivers
+h Caregivers skip meals. *Keep these snacks in your bag.* | | box
+i Bag snacks | Nuts; Cheese sticks; Apples; Peanut butter packs; Hard-boiled eggs
+s 5.6 g | carbs in 1 ounce of almonds | | FS
+s 19 g | carbs in 1 apple | | FS | apple
+p Water bottle | Always.
+p Sit for five minutes | Eat sitting down.
+p Your health matters | You can't care for others on empty.
+t Pack *two snacks* in your bag tomorrow. | Eat them.
+> Send this to a caregiver you know.
+c What snacks do you keep in your bag?
+# caregiver, selfcare
+
+@ crazy | Mango surprise | Wait, really?
+h One mango has the carbs of nearly *three slices of bread*. | | berries
+s 35 g | carbs in 1 whole mango | | FS
+s 13 g | carbs in 1 slice of bread | | FS | bread
+p Why | Mangoes are big and sweet.
+p Still fits | Have half.
+p Pair it | With yogurt or cottage cheese.
+p Frozen chunks | Easier to portion.
+t Have *half a mango* this week. | Pair with yogurt.
+> Send this to your mango friend.
+c Surprised by mango?
+# foodfacts, fruit
+
+@ crazy | Cherries carry twice the carbs | Wait, really?
+h A cup of cherries has about *twice the carbs* of strawberries. | | berries
+s 26 g | carbs in 1 cup of sweet cherries | About 21 cherries. | FDAF | berries
+s 12 g | carbs in 1 cup of strawberry halves | | FS | berries
+p Why | Cherries are denser in sugar.
+p Count your cherries | About 10 is half a cup.
+p Mix them | Cherries and strawberries together.
+p Both fit | Pick by taste.
+t Count out *10 cherries* for your next snack. | Add a few strawberries.
+> Send this to your cherry-loving friend.
+c Cherries or strawberries?
+# foodfacts, fruit
+
+@ crazy | Liqueurs are sweet | Wait, really?
+h Sweet liqueurs can have *17 g of carbs per ounce*. | | drink
+s 17 g | carbs per ounce of liqueurs like amaretto | | UMASS | drink
+s 0 g | carbs in 1.5 oz of vodka or whiskey | | UMASS | drink
+p Why | Liqueurs are sweetened spirits.
+p Some liqueurs are lighter | About 5 to 7 g per ounce.
+p Alcohol affects medicines | Ask your care team.
+p Eat first | Never on an empty stomach.
+t Check *the label* on your next liqueur. | Carbs per ounce.
+> Send this to your after-dinner drink friend.
+c Did you know liqueurs were this sweet?
+# foodfacts, drinks
+
+@ crazy | Dessert wine vs dry wine | Wait, really?
+h Dessert wine can have *five times* the carbs of dry wine. | | drink
+s 12 to 20 g | carbs in 5 oz of dessert wine | | UMASS | drink
+s 3 to 4 g | carbs in 5 oz of dry red wine | | UMASS | drink
+p Why | More grape sugar is left after fermenting.
+p Small pours | Dessert wine is often served small.
+p Alcohol affects medicines | Ask your care team.
+p With food | Always.
+t If you drink wine, *check dry vs sweet*. | Read the label.
+> Send this to your wine friend.
+c Do you drink dessert wine?
+# foodfacts, wine
+
+@ crazy | Cauliflower vs rice | Wait, really?
+h A cup of rice has about *nine times* the carbs of cauliflower. | | bowl
+s 45 g | carbs in 1 cup of white rice | | US | bowl
+s 5 g | carbs in 1 cup of cauliflower | | FS
+p Why | Cauliflower is mostly water and fiber.
+p Mix them | Half and half.
+p Riced cauliflower | Frozen bags make it easy.
+p Season it | Garlic and soy sauce.
+t Try *half cauliflower rice* in your next bowl. | Season it.
+> Send this to your rice lover.
+c Have you tried cauliflower rice?
+# foodfacts, rice
+
+@ crazy | Parsnips look like carrots | Wait, really?
+h Parsnips have *twice the carbs* of carrots. They look alike. | | plate
+s 24 g | carbs in 1 cup of parsnips | | FS
+s 12 g | carbs in 1 cup of carrots | | FS
+p Why | Parsnips are starchy.
+p Both bring fiber | Parsnips 6.5 g, carrots 3.6 g per cup.
+p Roast together | Count parsnips as a starch.
+p Mash | Parsnips mash like potatoes.
+t Roast *carrots and parsnips* this week. | Count the parsnips as your carb.
+> Send this to your root vegetable friend.
+c Have you cooked parsnips?
+# foodfacts, vegetables
+
+@ crazy | 49 pistachios | Wait, really?
+h One ounce of pistachios is *49 nuts*. That's a big handful. | | bowl
+s 49 | pistachios in one ounce | | UNL
+s 8 g | carbs in 1 ounce of pistachios | | FS
+p Compare | About 23 almonds per ounce.
+p Shells help | Slower eating.
+p Shells as a counter | The pile shows how much you ate.
+p Pair | With fruit.
+t Count out *49 pistachios* for your next snack. | Watch the shell pile.
+> Send this to your pistachio friend.
+c Did you know an ounce was 49?
+# foodfacts, nuts
+
+@ crazy | Fruit smoothie vs soda | Wait, really?
+h A 12-ounce fruit smoothie can match *a can of soda* on carbs. | | berries
+s 33.5 g | carbs in 1 cup of fruit smoothie | 12 ounces is 1.5 cups, about 50 g. | FS
+s 39 g | carbs in a 12-ounce cola | | US | drink
+p Why | Several fruits and often juice in one cup.
+p Smoothies have more nutrients | But carbs still count.
+p Make it at home | One fruit, protein and water or milk.
+p Small size | Order the smallest cup.
+t Make your *own smoothie* this week. | One fruit and yogurt.
+> Send this to your smoothie friend.
+c Surprised by smoothies?
+# foodfacts, smoothies
+
+@ versus | Cherries vs strawberries | This or that
+h Cherries vs strawberries: *one cup each*. | | berries
+s 26 g | carbs in 1 cup of sweet cherries | | FDAF | berries
+s 12 g | carbs in 1 cup of strawberry halves | | FS | berries
+p Fiber | Strawberries about 3 g, cherries about 1 g per cup.
+p Season | Cherries in summer, strawberries in spring.
+p Both fit | Watch portions on cherries.
+p Mix | Half and half.
+t Try *a cup of strawberries* this week. | Compare with cherries.
+> Send this to your fruit friend.
+c Cherries or strawberries?
+# thisorthat, fruit
+
+@ versus | Parsnips vs carrots | This or that
+h Parsnips vs carrots: *the root vegetable face-off*. | | plate
+s 24 g | carbs in 1 cup of parsnips | | FS
+s 12 g | carbs in 1 cup of carrots | | FS
+p Parsnips are starchy | Carb quarter.
+p Carrots in between | Under one carb choice per cup.
+p Fiber | Parsnips 6.5 g, carrots 3.6 g.
+p Roast both | Sweet and caramelized.
+t Roast both this week and *count the parsnips* as your carb. | Season with thyme.
+> Send this to your roasting friend.
+c Parsnips or carrots?
+# thisorthat, vegetables
+
+@ versus | Mango vs peach | This or that
+h Mango vs peach: *35 g vs 14 g*. | | berries
+s 35 g | carbs in 1 whole mango | | FS
+s 14 g | carbs in 1 medium peach | | US
+p Mango is bigger | Half a mango is closer to a peach.
+p Both summer fruits | Enjoy in season.
+p Grill them | Both taste great grilled.
+p Pair with protein | Yogurt or cottage cheese.
+t Try *a peach* as your summer snack. | Or half a mango.
+> Send this to your fruit friend.
+c Mango or peach?
+# thisorthat, fruit
+
+@ versus | Rice noodles vs spaghetti | This or that
+h Rice noodles vs spaghetti: *almost the same carbs*. | | bowl
+s 44 g | carbs in 1 cup of cooked rice noodles | | FS | bowl
+s 43 g | carbs in 1 cup of cooked spaghetti | | US | bowl
+p Fiber | Spaghetti about 2.5 g, rice noodles about 1.8 g.
+p Whole wheat pasta | More fiber.
+p Portion matters more | Than the type.
+p Add vegetables | Either works with lots of vegetables.
+t Measure *one cup* of noodles next time. | Either kind.
+> Send this to your noodle friend.
+c Rice noodles or spaghetti?
+# thisorthat, noodles
+
+@ versus | Lentils vs black beans | This or that
+h Lentils vs black beans: *fiber tie, carb difference*. | | bowl
+s 37 g | carbs in 1 cup of cooked lentils | | FS | bowl
+s 41 g | carbs in 1 cup of black beans | | US | bowl
+p Fiber | About 15 g each per cup.
+p Lentils cook faster | No soaking.
+p Both bring protein | Great in soups and bowls.
+p Half a cup portions | One carb choice.
+t Cook *lentils* this week. | Try a soup.
+> Send this to your bean-loving friend.
+c Lentils or black beans?
+# thisorthat, beans
+
+@ versus | English muffin vs two slices of bread | This or that
+h An English muffin vs *two slices of bread*: the same carbs. | | bread
+s 26 g | carbs in 1 English muffin | | FS | bread
+s 26 g | carbs in 2 slices of bread | | FS | bread
+p Same carbs | Different shape.
+p Fiber | Whole wheat versions of both.
+p Open-face | Half an English muffin or one slice.
+p Pick your favorite | Both fit.
+t Make an *open-face sandwich* this week. | Half muffin or one slice.
+> Send this to your sandwich friend.
+c English muffin or bread?
+# thisorthat, bread
+
+@ versus | Kiwi vs banana | This or that
+h Kiwi vs banana: *11 g vs 27 g*. | | apple
+s 11 g | carbs in 1 medium kiwi | | MSU
+s 27 g | carbs in 1 medium banana | | FS | apple
+p Kiwi is small | About one carb choice or less.
+p Banana is two choices | Half a banana is closer to a kiwi.
+p Fiber | Kiwi about 2 g, banana about 3 g.
+p Both pack well | Lunchbox friendly.
+t Try *a kiwi* as your snack this week. | Or half a banana.
+> Send this to your fruit friend.
+c Kiwi or banana?
+# thisorthat, fruit
+
+@ versus | Chickpeas vs edamame | This or that
+h Chickpeas vs edamame: *45 g vs 20 g* per cup. | | bowl
+s 45 g | carbs in 1 cup of cooked chickpeas | | FS | bowl
+s 20 g | carbs in 1 cup of edamame | | US | bowl
+p Fiber | Chickpeas 12.5 g, edamame 7.6 g per cup.
+p Both bring protein | Edamame a bit more per carb.
+p Chickpeas in salads | Roasted or in hummus.
+p Edamame as snacks | Steamed with salt.
+t Try *edamame* as a snack this week. | Steamed with salt.
+> Send this to your snack friend.
+c Chickpeas or edamame?
+# thisorthat, beans
+
+@ relatable | Finishing the kids' leftovers | Relatable
+h Eating the kids' leftover mac and cheese *standing at the sink*. | | bowl
+p It adds up | Those bites count.
+p Serve smaller kid portions | Less left over.
+p Save it | Leftovers for tomorrow.
+p Eat your own meal | Sit down with your plate.
+s 52 g | carbs in 1 cup of mac and cheese | | FS | bowl
+p Clean up fast | Into the fridge.
+t Next time, *put leftovers away* right after dinner. | Before you nibble.
+> Send this to a fellow parent.
+c Do you finish your kids' food?
+# relatable, parenting
+
+@ relatable | Chips bought for guests | Relatable
+h Bought chips "for guests." *The guests haven't come yet.* | | box
+p Buy them the day of | Not a week early.
+p Buy what you don't love | Less tempting.
+p Store them out of sight | Top shelf.
+p Send leftovers home | With guests.
+s 14 g | carbs in 1 ounce of potato chips | | FS | box
+p Plan your portion | One bowl at the party.
+t Buy party snacks *the day of* the party. | Not before.
+> Send this to your party host friend.
+c Have you done this?
+# relatable, snacks
+
+@ relatable | The day after the holiday | Relatable
+h The day after a holiday feast. *Just eat normally.* | | plate
+p No skipping meals | Regular meals help.
+p Water | Lots of it.
+p Vegetables | Leftover vegetables first.
+p Walk | A walk feels good.
+p Move on | One big meal doesn't define anything.
+s 0 g | carbs in 4 ounces of turkey | Leftover turkey is great. | MD
+t The day after, *eat a normal breakfast*. | Then a walk.
+> Send this to your holiday crew.
+c How do you feel the day after?
+# relatable, holidayeating
+
+@ relatable | The restaurant bread basket | Relatable
+h The bread basket arrives *before you've even ordered*. | | bread
+p Decide first | One piece or none.
+p Ask for it later | With the meal.
+p Ask them to skip it | Totally fine.
+p Butter or oil | The bread is the carb either way.
+s 13 g | carbs in 1 dinner roll | | MD | bread
+p Move it away | To the other side of the table.
+t Next dinner out, *decide your bread rule* before you sit down. | One or none.
+> Send this to your dinner date.
+c Do you eat the bread basket?
+# relatable, eatingout
+
+@ relatable | Free samples at the store | Relatable
+h Five free samples at the store *add up to a snack*. | | box
+p Small bites count | They add up.
+p Pick one | The one you want to try.
+p Shop after eating | Fewer samples.
+p Count them | Just notice.
+s 15 g | is one carb choice | A few samples can reach it. | CDC
+p Enjoy it | Trying new food is fun.
+t Next shop, *pick one sample*. | The one you want most.
+> Send this to your shopping buddy.
+c Do you try every sample?
+# relatable, groceryshopping
+
+@ relatable | Hangry at 3 pm | Relatable
+h Lunch at 3 pm, *starving and grabbing everything*. | | box
+p Eat lunch on time | Set a reminder.
+p Pack a snack | For delays.
+s 5.6 g | carbs in 1 ounce of almonds | | FS
+p Water | Thirst feels like hunger.
+p Slow down | Even when starving.
+p Protein first | Fills you faster.
+t Set a *lunch reminder* on your phone. | Pack a backup snack.
+> Send this to your busy coworker.
+c Do you skip lunch?
+# relatable, worklife
+
+@ relatable | Coworker birthday cake | Relatable
+h It's *someone's birthday* at work. Again. | | box
+p Have a small piece | Or none.
+p Celebrate the person | Not the cake.
+p Thin slice | Ask for it.
+p Take it to your desk | Eat slowly.
+s 41 g | carbs in a slice of pie | Cake slices are often similar or more. | MD | box
+p You can say no thanks | And still sing.
+t Next office birthday, *ask for a thin slice*. | Sing loud.
+> Send this to your coworker.
+c How many birthdays at your work?
+# relatable, worklife
+
+@ claims | 100% whole wheat vs wheat | Claim check
+h *"Wheat bread"* and *"100% whole wheat"* aren't the same. | | bread
+p Wheat bread | Can be mostly refined flour.
+p 100% whole wheat | All the flour is whole wheat.
+l fiber | Compare fiber | Whole wheat breads often have more.
+l carbs | Compare carbs | Usually similar.
+p Check ingredients | Whole wheat flour listed first.
+s 1.9 g | fiber in a slice of whole wheat bread | Vs 0.6 g in white. | FS
+t Read the *ingredients* on your bread. | Is whole wheat first?
+> Send this to your bread buyer.
+c Wheat or 100% whole wheat?
+# labelclaims, bread
+
+@ claims | Zero sugar sodas | Claim check
+h *"Zero sugar"* means under 0.5 g sugar per serving. | | drink
+p FDA rule | Sugar free means less than 0.5 g of sugars per serving.
+l carbs | Check Total Carbohydrate | Usually 0 g for sodas.
+p Sweeteners | Non-nutritive sweeteners are used instead.
+p Water is still the base | Zero sugar is one option.
+s 39 g | carbs in a regular 12-ounce cola | | US | drink
+p Taste adjusts | Many people get used to less sweet.
+t Compare *zero sugar and regular* soda labels. | Total carbs.
+> Send this to your soda friend.
+c Regular or zero sugar?
+# labelclaims, soda
+
+@ claims | Plant-based | Claim check
+h *"Plant-based"* doesn't tell you the carbs. | | box
+p What it means | Made mostly from plants.
+p Carbs vary | Plant-based foods can be high or low.
+l carbs | Read Total Carbohydrate | Like any food.
+l protein | Check protein | Plant-based meats vary.
+p Beans are plant-based | And full of fiber.
+s 15 g | fiber in 1 cup of black beans | | US | bowl
+t Read *one plant-based product* label this week. | Carbs and protein.
+> Send this to your plant-based friend.
+c Do you buy plant-based foods?
+# labelclaims, plantbased
+
+@ claims | Fat free | Claim check
+h *"Fat free"* can still mean *high sugar*. | | label
+p What it means | Less than 0.5 g of fat per serving.
+l carbs | Check Total Carbohydrate | Often higher in fat-free sweets.
+l added | Check added sugars | Sugar often replaces fat.
+p Compare | Regular vs fat free.
+s 47 g | carbs in 1 cup of low-fat fruit yogurt | | FS | bowl
+p Choose by the label | Not the claim.
+t Compare *a fat-free product* with regular. | Check carbs.
+> Send this to your label reader friend.
+c Do you buy fat-free products?
+# labelclaims, nutritionlabel
+
+@ claims | Light or lite | Claim check
+h *"Light"* can mean less fat, fewer calories or lighter color. | | label
+p Light in fat or calories | Has a definition when used that way.
+p Light in color or texture | Just describes the food.
+l carbs | Check Total Carbohydrate | Light doesn't mean low carb.
+p Light beer | About 5 g vs 12 g for regular.
+s 5 g | carbs in a 12-ounce light beer | | UMASS | drink
+p Read the label | Every time.
+t Find a *light* product and read the label. | What is light about it?
+> Send this to your label reader friend.
+c Do you buy light products?
+# labelclaims, nutritionlabel
+
+@ claims | No high fructose corn syrup | Claim check
+h *"No high fructose corn syrup"* can still mean lots of sugar. | | box
+p What it means | A different sweetener was used.
+l added | Check added sugars | Cane sugar is still sugar.
+l carbs | Total Carbohydrate | The number that counts.
+p Sugar names | Cane sugar, honey, agave and syrup.
+s 12.5 g | carbs in 1 tablespoon of sugar | | US
+p Compare | With and without the claim.
+t Find a *no HFCS* product and read added sugars. | |
+> Send this to your label reader friend.
+c Have you seen this claim?
+# labelclaims, sugar
+
+@ app | Share with your care team | Inside Sopiva
+h Sopiva can *share a sheet* with your care team. | | phone
+p What it shares | Your checks and log.
+p You choose | Share or export when you want.
+p Your data stays on your phone | Until you share it.
+a Good for you at 1 cup | Logged for today. | good | Sample bran flakes | 1 cup
+p Better conversations | Bring real data to appointments.
+s 15 g | is one carb choice | A common unit with your care team. | CDC
+t Ask your care team *what data* they'd like to see. | Then share it after launch.
+> Send this to someone with an appointment coming up.
+c Would you share your food log?
+# sopiva, careteam
+
+@ app | Works offline | Inside Sopiva
+h No signal in the store? *Sopiva works offline.* | | phone
+p Scan anywhere | Even with no signal.
+p A log for today | Saved on your phone.
+p Leaves for each check | Ten leaves grow a tree.
+a Good for you at ¾ cup | Checked offline in the store. | good | Sample oat cereal | ¾ cup
+p Your data stays on your phone | Private by design.
+p Two profiles | You and someone you shop for.
+t When Sopiva launches, *scan something* in a store with weak signal. | |
+> Send this to someone who shops in big stores.
+c Does your store have weak signal?
+# sopiva, foodscanner
