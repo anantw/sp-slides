@@ -1,6 +1,6 @@
 """Builds the Sopiva bulk post library: sopiva-posts.json and sopiva-posts.csv."""
 import csv, json, random, re, sys, collections
-sys.path.insert(0, "/home/claude/content")
+import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sits import KINDS
 import sits2, sits3  # noqa: F401  (they register more kinds)
 from more import *
