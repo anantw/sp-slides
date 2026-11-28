@@ -1988,26 +1988,34 @@ function showLibrary() {
   sel.textContent = ""; sel.append(el("option", { value: "", text: "All kinds (" + library.length.toLocaleString("en-US") + ")" }));
   Object.keys(counts).sort((a, b) => counts[b] - counts[a]).forEach((k) => sel.append(el("option", { value: k, text: (VOICES[k] ? VOICES[k].name : k) + " (" + counts[k] + ")" })));
   sel.value = counts[cur] ? cur : ""; $("libNext").textContent = "Make next " + $("libBatch").value;
-  const lm = lastMadeNote(); $("libFetchNote").textContent = lm ? "Highest post made in this browser: SP-" + String(lm).padStart(4, "0") + "." : "Reload any time to pick up new posts added to the site.";
+  const lm = lastMadeNote(); $("libFetchNote").textContent = lm ? "Highest post number made in this browser: " + lm + "." : "Reload any time to pick up new posts added to the site.";
 }
 function intoLibrary(posts, from) {
+  try { localStorage.setItem(STORE_KEY + "-libsource", from === "the site" ? "site" : "file"); } catch (e) { /* ignore */ }
   const fresh = posts.filter((p) => !(p.id && usedIds.has(p.id))), skipped = posts.length - fresh.length;
   library = fresh.sort((a, b) => idNum(a) - idNum(b)); idb.set("library", library); showLibrary();
   setStatus(fresh.length.toLocaleString("en-US") + " posts from " + from + " are in your library." + (skipped ? " " + skipped + " you already made were skipped." : "") + " Choose Make next " + $("libBatch").value + " to turn the first batch into slides.");
 }
 const idNum = (p) => parseInt(String(p.id || "").replace(/\D/g, ""), 10) || 0;
-async function fetchLibrary(auto) {
+const libSig = (posts) => posts.length + ":" + (posts[0].id || "") + ":" + (posts[posts.length - 1].id || "");
+const idPrefix = (id) => String(id || "").replace(/\d+$/, "");
+async function fetchLibrary(auto, onlyIfChanged) {
   const btn = $("libFetch"); btn.disabled = true; const label = btn.textContent; btn.textContent = "Loading…";
   try {
     const res = await fetch("content/sopiva-posts.json?v=" + Date.now(), { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
     const r = parseContent(await res.text()); if (!r.posts.length) throw new Error("empty");
-    try { localStorage.setItem(STORE_KEY + "-libloaded", String(r.posts.length)); } catch (e) { /* ignore */ }
+    let old = null; try { old = localStorage.getItem(STORE_KEY + "-libloaded"); } catch (e) { /* ignore */ }
+    const sig = libSig(r.posts); if (onlyIfChanged && old === sig) return;
+    const oldPrefix = old && old.indexOf(":") > 0 ? old.split(":")[1].replace(/\d+$/, "") : "SP-";
+    try { localStorage.setItem(STORE_KEY + "-libloaded", sig); } catch (e) { /* ignore */ }
+    if (old && oldPrefix !== idPrefix(r.posts[0].id)) { $("libFrom").value = ""; saveStore(); }
     intoLibrary(r.posts, "the site");
+    if (onlyIfChanged && old) setStatus("The post library on the site was updated. " + library.length.toLocaleString("en-US") + " posts are in your library now. Choose Make next " + $("libBatch").value + " to start.");
   } catch (e) { if (!auto) setStatus(location.protocol === "file:" ? "The library loads when the page runs from your website or inside Claude, not from a file on your computer. Upload content/sopiva-posts.json instead." : "The post library could not be loaded just now. Check your connection and try again.", true); }
   finally { btn.disabled = false; btn.textContent = label; }
 }
-function lastMadeNote() { let m = 0; usedIds.forEach((x) => { m = Math.max(m, parseInt(String(x).replace(/\D/g, ""), 10) || 0); }); return m; }
+function lastMadeNote() { const pre = library.length ? idPrefix(library[0].id) : ""; let m = 0; usedIds.forEach((x) => { if (!pre || idPrefix(x) === pre) m = Math.max(m, parseInt(String(x).replace(/\D/g, ""), 10) || 0); }); return m; }
 function libNext() {
   const n = parseInt($("libBatch").value, 10) || 21, k = $("libKind").value, from = parseInt($("libFrom").value, 10) || 0, take = [];
   library.sort((a, b) => idNum(a) - idNum(b));
@@ -2017,7 +2025,7 @@ function libNext() {
   idb.set("used", Array.from(usedIds).slice(-50000)); idb.set("library", library);
   addPosts(take.reverse().map((p) => JSON.parse(JSON.stringify(p)))); showLibrary();
   const last = Math.max.apply(null, take.map(idNum)); if (from) $("libFrom").value = String(last + 1); saveStore();
-  setStatus(take.length + " posts made from your library, up to SP-" + String(last).padStart(4, "0") + ". " + library.length.toLocaleString("en-US") + " still waiting. On another laptop, start from post number " + (last + 1) + ".");
+  setStatus(take.length + " posts made from your library, up to " + (take.find((p) => idNum(p) === last) || {}).id + ". " + library.length.toLocaleString("en-US") + " still waiting. On another laptop, start from post number " + (last + 1) + ".");
   $("posts").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
@@ -2034,7 +2042,8 @@ function init() {
   render(); fontsReady.then(render);
   if (legacyPosts) saveStore();
   else idb.get("posts").then((sv) => { if (sv && Array.isArray(sv.posts) && sv.posts.length) { state.posts = sv.posts.filter((p) => p && Array.isArray(p.slides)); state.counter = Math.max(state.counter, sv.counter || 0); render(); } });
-  loadLibrary().then(() => { let done = null; try { done = localStorage.getItem(STORE_KEY + "-libloaded"); } catch (e) { /* ignore */ } if (!library.length && !done) fetchLibrary(true); });
+  loadLibrary().then(() => { let done = null; try { done = localStorage.getItem(STORE_KEY + "-libloaded"); } catch (e) { /* ignore */ } let src = null; try { src = localStorage.getItem(STORE_KEY + "-libsource"); } catch (e) { /* ignore */ }
+    if (!library.length && !done) fetchLibrary(true); else if (done && !(src === "file" && library.length)) fetchLibrary(true, true); });
   $("libFetch").addEventListener("click", () => fetchLibrary(false));
   $("libFrom").addEventListener("change", saveStore);
   $("libNext").addEventListener("click", libNext);
