@@ -1,6 +1,6 @@
-# Sopiva Slide Studio
+# SP Slide Studio
 
-Carousel maker for TikTok (1080 × 1920) and Instagram (1080 × 1350) in the Sopiva brand.
+Carousel maker for TikTok (1080 × 1920) and Instagram (1080 × 1350) in the SP brand.
 One self-contained page: open `index.html`, or turn on GitHub Pages for this repo.
 
 ## Use it
@@ -17,7 +17,7 @@ To get new content written, pick a kind of post, choose **Fill with ideas for th
 - Ids run SV-0001 to SV-1000. SV-0001 to SV-0151 are the first batch and never change; each later batch is appended, mixed by kind so any run of 7 or 21 posts varies.
 - Kinds (20): carb basics and food close-ups, swaps, myths, newly diagnosed, everyday life, holidays, eating out, drinks, sweets, breakfast, culture, budget, family, travel, caregivers, surprising facts, this vs that, relatable, label claims, and the app.
 - `content/sopiva-posts.csv`: the same posts, one row per slide, for Google Sheets.
-- The tool loads the library from the site on first visit, and on later visits it notices when the file on the site has changed and swaps in the new library (start number resets when the id prefix changes). **Load the Sopiva post library** reloads it by hand.
+- The tool loads the library from the site on first visit, and on later visits it notices when the file on the site has changed and swaps in the new library (start number resets when the id prefix changes). **Load the SP post library** reloads it by hand.
 - Each browser remembers which posts it made. On another laptop, type the next post number under **Start from post number**.
 - Numbers come from USDA FoodData Central (directly or via USDA-based listings), the FDA (label rules and the raw fruit and vegetable posters), CDC carb choices, the American Diabetes Association, UCSF, UMass Memorial (alcohol), Texas A&M AgriLife, Michigan Medicine, Michigan State and Nebraska Extension, and Medtronic Diabetes' holiday carb list, checked November 2026. Spot-check before posting.
 - App posts state only the facts in the tool's "About the app" box.
